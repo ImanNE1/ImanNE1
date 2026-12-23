@@ -75,10 +75,10 @@
     <!-- Live Moon Phase Card -->
     <g transform="translate(22, 62)">
       <rect x="0" y="0" width="157" height="56" fill="#070E1C" stroke="#2E84C9" stroke-width="1.3"/>
-      <g><circle cx="23" cy="28" r="13" fill="#0B1B38"/><path d="M 23,15.00 A 13.00,13.00 0 0,1 23,41.00 A 12.75,13.00 0 0,1 23,15.00 Z" fill="#F6D46B"/><circle cx="23" cy="28" r="13" fill="none" stroke="#9BCBF2" stroke-width="1.3"/></g>
+      <g><circle cx="23" cy="28" r="13" fill="#F6D46B"/><circle cx="23" cy="28" r="13" fill="none" stroke="#9BCBF2" stroke-width="1.3"/></g>
       <text x="44" y="19" class="mono" font-size="7.8" font-weight="900" fill="#9BCBF2">FULL MOON</text>
       <text x="44" y="35" class="sans" font-size="11.5" font-weight="900" font-style="italic" fill="#FFFFFF">FULL: TONIGHT!</text>
-      <text x="44" y="49" class="mono" font-size="7.8" font-weight="700" fill="#F05865">ILLUM 99% · 00:00</text>
+      <text x="44" y="49" class="mono" font-size="7.8" font-weight="700" fill="#F05865">ILLUM 100% · 00:00</text>
     </g>
 
     
@@ -104,7 +104,7 @@
         </g>
 
     <rect x="22" y="255" width="157" height="17" fill="#070E1C" opacity="0.88"/>
-    <text x="100.5" y="267" text-anchor="middle" class="mono" font-size="8" font-weight="900" letter-spacing="0.8" fill="#CFE3FA">SYNC · DEC 23, 2026</text>
+    <text x="100.5" y="267" text-anchor="middle" class="mono" font-size="8" font-weight="900" letter-spacing="0.8" fill="#CFE3FA">SYNC · DEC 24, 2026</text>
   </g>
   <rect x="10" y="3" width="181" height="276" fill="none" stroke="#E6EEF8" stroke-width="3.2"/>
 </svg>
