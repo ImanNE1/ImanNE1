@@ -43,9 +43,9 @@
     82% { opacity: 0.22; }
     100% { transform: translateX(1260px); opacity: 0; }
   }
-  @keyframes butterflyFloat {
-    0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
-    50% { transform: translate(4px, -9px) rotate(4deg); }
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
   }
   .drift { animation: dotDrift 9s ease-in-out infinite; }
   .drift2 { animation: dotDrift 12s ease-in-out infinite reverse; }
@@ -104,7 +104,7 @@
       <rect x="0" y="0" width="64" height="60" fill="#C81F2F"/>
       <text x="32" y="24" text-anchor="middle" class="mono" font-size="11" font-weight="900" letter-spacing="1" fill="#FFFFFF">DEC</text>
       <text x="32" y="51" text-anchor="middle" class="sans" font-size="30" font-weight="900" font-style="italic" fill="#FFFFFF">23</text>
-      <g><circle cx="260" cy="30" r="14" fill="#0B1B38"/><path d="M 260,16.00 A 14.00,14.00 0 0,1 260,44.00 A 13.69,14.00 0 0,1 260,16.00 Z" fill="#F6D46B"/><circle cx="260" cy="30" r="14" fill="none" stroke="#9BCBF2" stroke-width="1.3"/></g>
+      <g><circle cx="260" cy="30" r="14" fill="#0B1B38"/><path d="M 260,16.00 A 14.00,14.00 0 0,1 260,44.00 A 13.73,14.00 0 0,1 260,16.00 Z" fill="#F6D46B"/><circle cx="260" cy="30" r="14" fill="none" stroke="#9BCBF2" stroke-width="1.3"/></g>
       <text x="76" y="22" class="mono" font-size="9.6" font-weight="800" letter-spacing="0.8" fill="#9BCBF2">WED · FULL MOON</text>
       <circle cx="80" cy="40" r="4" fill="#FF3D4E" style="animation: pulseRec 1.8s ease-in-out infinite;"/>
       <text x="91" y="44" class="sans" font-size="12.5" font-weight="900" font-style="italic" letter-spacing="0.6" fill="#FFFFFF">FULL: TONIGHT!</text>
