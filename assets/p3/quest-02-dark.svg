@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="594" height="168" viewBox="0 0 594 168" fill="none">
+<style>
+  .sans { font-family: 'Segoe UI', 'Trebuchet MS', 'Helvetica Neue', Arial, 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+  .serif { font-family: Georgia, 'Times New Roman', 'Yu Mincho', 'Hiragino Mincho ProN', serif; }
+  .mono { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+  @keyframes dotDrift {
+    0%, 100% { transform: translate(0px, 0px); }
+    50% { transform: translate(8px, -6px); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.30; }
+    50% { opacity: 0.54; }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinRev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes handTick {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes handSlow {
+    from { transform: rotate(30deg); }
+    to { transform: rotate(390deg); }
+  }
+  @keyframes bubbleFloat {
+    0% { transform: translateY(0px); opacity: 0; }
+    18% { opacity: 0.65; }
+    80% { opacity: 0.55; }
+    100% { transform: translateY(-88px); opacity: 0; }
+  }
+  @keyframes pulseRec {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes ribbonSlide {
+    0% { transform: translateX(-180px); opacity: 0; }
+    18% { opacity: 0.22; }
+    82% { opacity: 0.22; }
+    100% { transform: translateX(1260px); opacity: 0; }
+  }
+  @keyframes butterflyFloat {
+    0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+    50% { transform: translate(4px, -9px) rotate(4deg); }
+  }
+  .drift { animation: dotDrift 9s ease-in-out infinite; }
+  .drift2 { animation: dotDrift 12s ease-in-out infinite reverse; }
+  .dpulse { animation: dotPulse 6s ease-in-out infinite; }
+  
+</style>
+<defs>
+
+      
+      <pattern id="qDots" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="3.5" cy="3.5" r="1.8" fill="#4C9BE0" fill-opacity="0.16"/>
+        <circle cx="10.5" cy="10.5" r="1.48" fill="#4C9BE0" fill-opacity="0.14"/>
+      </pattern>
+      <clipPath id="qClip"><rect x="13" y="3" width="578" height="157"/></clipPath>
+    
+</defs>
+  <rect x="18" y="8" width="578" height="157" fill="#070E1C" opacity="0.5"/>
+  <g clip-path="url(#qClip)">
+    <rect x="13" y="3" width="578" height="157" fill="#11264C"/>
+    <rect x="13" y="3" width="578" height="157" fill="url(#qDots)"/>
+    <g fill="#C81F2F" opacity="0.25"><circle cx="498.0" cy="38.0" r="0.77"/><circle cx="513.0" cy="38.0" r="1.01"/><circle cx="528.0" cy="38.0" r="1.25"/><circle cx="543.0" cy="38.0" r="1.50"/><circle cx="558.0" cy="38.0" r="1.74"/><circle cx="573.0" cy="38.0" r="1.98"/><circle cx="490.5" cy="53.0" r="0.87"/><circle cx="505.5" cy="53.0" r="1.12"/><circle cx="520.5" cy="53.0" r="1.36"/><circle cx="535.5" cy="53.0" r="1.60"/><circle cx="550.5" cy="53.0" r="1.84"/><circle cx="565.5" cy="53.0" r="2.08"/><circle cx="580.5" cy="53.0" r="2.33"/><circle cx="468.0" cy="68.0" r="0.98"/><circle cx="483.0" cy="68.0" r="1.22"/><circle cx="498.0" cy="68.0" r="1.46"/><circle cx="513.0" cy="68.0" r="1.70"/><circle cx="528.0" cy="68.0" r="1.95"/><circle cx="543.0" cy="68.0" r="2.19"/><circle cx="558.0" cy="68.0" r="2.43"/><circle cx="573.0" cy="68.0" r="2.67"/><circle cx="445.5" cy="83.0" r="0.84"/><circle cx="460.5" cy="83.0" r="1.08"/><circle cx="475.5" cy="83.0" r="1.32"/><circle cx="490.5" cy="83.0" r="1.57"/><circle cx="505.5" cy="83.0" r="1.81"/><circle cx="520.5" cy="83.0" r="2.05"/><circle cx="535.5" cy="83.0" r="2.29"/><circle cx="550.5" cy="83.0" r="2.53"/><circle cx="565.5" cy="83.0" r="2.78"/><circle cx="580.5" cy="83.0" r="3.02"/><circle cx="423.0" cy="98.0" r="0.94"/><circle cx="438.0" cy="98.0" r="1.18"/><circle cx="453.0" cy="98.0" r="1.43"/><circle cx="468.0" cy="98.0" r="1.67"/><circle cx="483.0" cy="98.0" r="1.91"/><circle cx="498.0" cy="98.0" r="2.15"/><circle cx="513.0" cy="98.0" r="2.39"/><circle cx="528.0" cy="98.0" r="2.64"/><circle cx="543.0" cy="98.0" r="2.88"/><circle cx="558.0" cy="98.0" r="3.12"/><circle cx="573.0" cy="98.0" r="3.36"/><circle cx="430.5" cy="113.0" r="1.29"/><circle cx="445.5" cy="113.0" r="1.53"/><circle cx="460.5" cy="113.0" r="1.77"/><circle cx="475.5" cy="113.0" r="2.01"/><circle cx="490.5" cy="113.0" r="2.26"/><circle cx="505.5" cy="113.0" r="2.50"/><circle cx="520.5" cy="113.0" r="2.74"/><circle cx="535.5" cy="113.0" r="2.98"/><circle cx="550.5" cy="113.0" r="3.22"/><circle cx="565.5" cy="113.0" r="3.47"/><circle cx="580.5" cy="113.0" r="3.71"/><circle cx="423.0" cy="128.0" r="1.63"/><circle cx="438.0" cy="128.0" r="1.88"/><circle cx="453.0" cy="128.0" r="2.12"/><circle cx="468.0" cy="128.0" r="2.36"/><circle cx="483.0" cy="128.0" r="2.60"/><circle cx="498.0" cy="128.0" r="2.84"/><circle cx="513.0" cy="128.0" r="3.09"/><circle cx="528.0" cy="128.0" r="3.33"/><circle cx="543.0" cy="128.0" r="3.57"/><circle cx="558.0" cy="128.0" r="3.81"/><circle cx="573.0" cy="128.0" r="4.05"/><circle cx="430.5" cy="143.0" r="1.98"/><circle cx="445.5" cy="143.0" r="2.22"/><circle cx="460.5" cy="143.0" r="2.46"/><circle cx="475.5" cy="143.0" r="2.71"/><circle cx="490.5" cy="143.0" r="2.95"/><circle cx="505.5" cy="143.0" r="3.19"/><circle cx="520.5" cy="143.0" r="3.43"/><circle cx="535.5" cy="143.0" r="3.67"/><circle cx="550.5" cy="143.0" r="3.92"/><circle cx="565.5" cy="143.0" r="4.16"/><circle cx="580.5" cy="143.0" r="4.40"/></g>
+
+    <!-- Top Request Header Strip -->
+    <rect x="13" y="3" width="578" height="34" fill="#C81F2F"/>
+    <path d="M 28,8 H 114 L 108,32 H 22 Z" fill="#070E1C"/>
+    <text x="68" y="24" text-anchor="middle" class="mono" font-size="10.2" font-weight="900" letter-spacing="1.2" fill="#FFFFFF">REQ. 02</text>
+    <text x="124" y="24.5" class="mono" font-size="10.2" font-weight="900" letter-spacing="1.2" fill="#FFFFFF">VOKASI UB · IOT SYSTEM</text>
+
+    <path d="M 480,8 H 582 L 576,32 H 474 Z" fill="#F0F4F9"/>
+    <text x="528" y="24" text-anchor="middle" class="mono" font-size="9.6" font-weight="900" fill="#0A1730">★ 3 · IOT</text>
+
+    <!-- Project Title & Description -->
+    <text x="32" y="72" class="sans" font-size="22" font-weight="900" font-style="italic" fill="#F2F6FC">iot_itvokasi_immanuel</text>
+    <text x="32" y="98" class="sans" font-size="12.6" font-weight="600" fill="#BDD1EB">IoT monitoring &amp; progress reporting platform for Fakultas Vokasi UB.</text>
+
+    <path d="M 37,118 H 105 L 100,142 H 32 Z" fill="#163161" stroke="#2D5BA0" stroke-width="1"/><text x="68.5" y="134" text-anchor="middle" class="mono" font-size="9.6" font-weight="800" fill="#F2F6FC">Laravel</text><path d="M 118,118 H 175 L 170,142 H 113 Z" fill="#163161" stroke="#2D5BA0" stroke-width="1"/><text x="144.0" y="134" text-anchor="middle" class="mono" font-size="9.6" font-weight="800" fill="#F2F6FC">Blade</text><path d="M 188,118 H 245 L 240,142 H 183 Z" fill="#163161" stroke="#2D5BA0" stroke-width="1"/><text x="214.0" y="134" text-anchor="middle" class="mono" font-size="9.6" font-weight="800" fill="#F2F6FC">PHP</text><path d="M 258,118 H 315 L 310,142 H 253 Z" fill="#163161" stroke="#2D5BA0" stroke-width="1"/><text x="284.0" y="134" text-anchor="middle" class="mono" font-size="9.6" font-weight="800" fill="#F2F6FC">C++</text>
+
+    <text x="570" y="135" text-anchor="end" class="mono" font-size="10" font-weight="900" letter-spacing="1" fill="#F05865">OPEN REPO ↗</text>
+  </g>
+  <rect x="13" y="3" width="578" height="157" fill="none" stroke="#E6EEF8" stroke-width="2.6"/>
+</svg>

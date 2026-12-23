@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="54" viewBox="0 0 1200 54" fill="none">
+<style>
+  .sans { font-family: 'Segoe UI', 'Trebuchet MS', 'Helvetica Neue', Arial, 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+  .serif { font-family: Georgia, 'Times New Roman', 'Yu Mincho', 'Hiragino Mincho ProN', serif; }
+  .mono { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+  @keyframes dotDrift {
+    0%, 100% { transform: translate(0px, 0px); }
+    50% { transform: translate(8px, -6px); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.30; }
+    50% { opacity: 0.54; }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinRev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes handTick {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes handSlow {
+    from { transform: rotate(30deg); }
+    to { transform: rotate(390deg); }
+  }
+  @keyframes bubbleFloat {
+    0% { transform: translateY(0px); opacity: 0; }
+    18% { opacity: 0.65; }
+    80% { opacity: 0.55; }
+    100% { transform: translateY(-88px); opacity: 0; }
+  }
+  @keyframes pulseRec {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes ribbonSlide {
+    0% { transform: translateX(-180px); opacity: 0; }
+    18% { opacity: 0.22; }
+    82% { opacity: 0.22; }
+    100% { transform: translateX(1260px); opacity: 0; }
+  }
+  @keyframes butterflyFloat {
+    0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+    50% { transform: translate(4px, -9px) rotate(4deg); }
+  }
+  .drift { animation: dotDrift 9s ease-in-out infinite; }
+  .drift2 { animation: dotDrift 12s ease-in-out infinite reverse; }
+  .dpulse { animation: dotPulse 6s ease-in-out infinite; }
+  
+</style>
+<defs>
+
+</defs>
+  <g>
+    <path d="M 19,14 H 70 L 59,48 H 8 Z" fill="#0A1730" opacity="0.55"/>
+    <path d="M 15,10 H 66 L 55,44 H 4 Z" fill="#C41E2D"/>
+    <text x="35" y="33" text-anchor="middle" class="sans" font-size="16" font-weight="900" font-style="italic" fill="#FFFFFF">06</text>
+
+    <path d="M 79,14 H 434 L 423,48 H 68 Z" fill="#0A1730" opacity="0.45"/>
+    <path d="M 75,10 H 430 L 419,44 H 64 Z" fill="#1B55B0"/>
+    <text x="90" y="32.5" class="sans" font-size="15.5" font-weight="900" font-style="italic" letter-spacing="1.4" fill="#FFFFFF">SOCIAL <tspan font-weight="700" font-style="normal" fill="#B9DCFA">/ LINK &amp; MEMORIES</tspan></text>
+
+    <g fill="#2A7EC7" opacity="0.65" class="dpulse"><circle cx="442.0" cy="16.0" r="3.80"/><circle cx="455.0" cy="16.0" r="3.69"/><circle cx="468.0" cy="16.0" r="3.58"/><circle cx="481.0" cy="16.0" r="3.46"/><circle cx="494.0" cy="16.0" r="3.35"/><circle cx="507.0" cy="16.0" r="3.24"/><circle cx="520.0" cy="16.0" r="3.13"/><circle cx="533.0" cy="16.0" r="3.02"/><circle cx="546.0" cy="16.0" r="2.91"/><circle cx="559.0" cy="16.0" r="2.79"/><circle cx="572.0" cy="16.0" r="2.68"/><circle cx="585.0" cy="16.0" r="2.57"/><circle cx="598.0" cy="16.0" r="2.46"/><circle cx="611.0" cy="16.0" r="2.35"/><circle cx="624.0" cy="16.0" r="2.24"/><circle cx="637.0" cy="16.0" r="2.12"/><circle cx="650.0" cy="16.0" r="2.01"/><circle cx="663.0" cy="16.0" r="1.90"/><circle cx="676.0" cy="16.0" r="1.79"/><circle cx="689.0" cy="16.0" r="1.68"/><circle cx="702.0" cy="16.0" r="1.56"/><circle cx="715.0" cy="16.0" r="1.45"/><circle cx="728.0" cy="16.0" r="1.34"/><circle cx="741.0" cy="16.0" r="1.23"/><circle cx="754.0" cy="16.0" r="1.12"/><circle cx="767.0" cy="16.0" r="1.01"/><circle cx="780.0" cy="16.0" r="0.89"/><circle cx="793.0" cy="16.0" r="0.78"/><circle cx="448.5" cy="29.0" r="3.80"/><circle cx="461.5" cy="29.0" r="3.69"/><circle cx="474.5" cy="29.0" r="3.58"/><circle cx="487.5" cy="29.0" r="3.46"/><circle cx="500.5" cy="29.0" r="3.35"/><circle cx="513.5" cy="29.0" r="3.24"/><circle cx="526.5" cy="29.0" r="3.13"/><circle cx="539.5" cy="29.0" r="3.02"/><circle cx="552.5" cy="29.0" r="2.91"/><circle cx="565.5" cy="29.0" r="2.79"/><circle cx="578.5" cy="29.0" r="2.68"/><circle cx="591.5" cy="29.0" r="2.57"/><circle cx="604.5" cy="29.0" r="2.46"/><circle cx="617.5" cy="29.0" r="2.35"/><circle cx="630.5" cy="29.0" r="2.24"/><circle cx="643.5" cy="29.0" r="2.12"/><circle cx="656.5" cy="29.0" r="2.01"/><circle cx="669.5" cy="29.0" r="1.90"/><circle cx="682.5" cy="29.0" r="1.79"/><circle cx="695.5" cy="29.0" r="1.68"/><circle cx="708.5" cy="29.0" r="1.56"/><circle cx="721.5" cy="29.0" r="1.45"/><circle cx="734.5" cy="29.0" r="1.34"/><circle cx="747.5" cy="29.0" r="1.23"/><circle cx="760.5" cy="29.0" r="1.12"/><circle cx="773.5" cy="29.0" r="1.01"/><circle cx="786.5" cy="29.0" r="0.89"/><circle cx="799.5" cy="29.0" r="0.78"/><circle cx="442.0" cy="42.0" r="3.80"/><circle cx="455.0" cy="42.0" r="3.69"/><circle cx="468.0" cy="42.0" r="3.58"/><circle cx="481.0" cy="42.0" r="3.46"/><circle cx="494.0" cy="42.0" r="3.35"/><circle cx="507.0" cy="42.0" r="3.24"/><circle cx="520.0" cy="42.0" r="3.13"/><circle cx="533.0" cy="42.0" r="3.02"/><circle cx="546.0" cy="42.0" r="2.91"/><circle cx="559.0" cy="42.0" r="2.79"/><circle cx="572.0" cy="42.0" r="2.68"/><circle cx="585.0" cy="42.0" r="2.57"/><circle cx="598.0" cy="42.0" r="2.46"/><circle cx="611.0" cy="42.0" r="2.35"/><circle cx="624.0" cy="42.0" r="2.24"/><circle cx="637.0" cy="42.0" r="2.12"/><circle cx="650.0" cy="42.0" r="2.01"/><circle cx="663.0" cy="42.0" r="1.90"/><circle cx="676.0" cy="42.0" r="1.79"/><circle cx="689.0" cy="42.0" r="1.68"/><circle cx="702.0" cy="42.0" r="1.56"/><circle cx="715.0" cy="42.0" r="1.45"/><circle cx="728.0" cy="42.0" r="1.34"/><circle cx="741.0" cy="42.0" r="1.23"/><circle cx="754.0" cy="42.0" r="1.12"/><circle cx="767.0" cy="42.0" r="1.01"/><circle cx="780.0" cy="42.0" r="0.89"/><circle cx="793.0" cy="42.0" r="0.78"/></g>
+
+    <path d="M 984,15 H 1198 L 1188,47 H 974 Z" fill="#0A1730" opacity="0.5"/>
+    <path d="M 980,11 H 1194 L 1184,43 H 970 Z" fill="#FFFFFF" stroke="#0B2459" stroke-width="2"/>
+    <text x="1082" y="31.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="900" letter-spacing="1.2" fill="#1B55B0">記憶の記録 · ARCHIVE</text>
+  </g>
+</svg>

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="700" height="420" viewBox="0 0 700 420" fill="none">
+<style>
+  .sans { font-family: 'Segoe UI', 'Trebuchet MS', 'Helvetica Neue', Arial, 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+  .serif { font-family: Georgia, 'Times New Roman', 'Yu Mincho', 'Hiragino Mincho ProN', serif; }
+  .mono { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+  @keyframes dotDrift {
+    0%, 100% { transform: translate(0px, 0px); }
+    50% { transform: translate(8px, -6px); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.30; }
+    50% { opacity: 0.54; }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinRev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes handTick {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes handSlow {
+    from { transform: rotate(30deg); }
+    to { transform: rotate(390deg); }
+  }
+  @keyframes bubbleFloat {
+    0% { transform: translateY(0px); opacity: 0; }
+    18% { opacity: 0.65; }
+    80% { opacity: 0.55; }
+    100% { transform: translateY(-88px); opacity: 0; }
+  }
+  @keyframes pulseRec {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes ribbonSlide {
+    0% { transform: translateX(-180px); opacity: 0; }
+    18% { opacity: 0.22; }
+    82% { opacity: 0.22; }
+    100% { transform: translateX(1260px); opacity: 0; }
+  }
+  @keyframes butterflyFloat {
+    0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+    50% { transform: translate(4px, -9px) rotate(4deg); }
+  }
+  .drift { animation: dotDrift 9s ease-in-out infinite; }
+  .drift2 { animation: dotDrift 12s ease-in-out infinite reverse; }
+  .dpulse { animation: dotPulse 6s ease-in-out infinite; }
+  
+</style>
+<defs>
+
+      <linearGradient id="slBand" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#D98A30"/>
+        <stop offset="50%" stop-color="#2E84C9"/>
+        <stop offset="100%" stop-color="#0F3C8A"/>
+      </linearGradient>
+      
+      <pattern id="slDots" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="4.0" cy="4.0" r="2.0" fill="#2A7EC7" fill-opacity="0.12"/>
+        <circle cx="12.0" cy="12.0" r="1.64" fill="#2A7EC7" fill-opacity="0.10"/>
+      </pattern>
+      <clipPath id="slClip"><rect x="14" y="3" width="680" height="411"/></clipPath>
+    
+</defs>
+  <g clip-path="url(#slClip)">
+    <rect x="14" y="3" width="680" height="411" fill="#D6E4F4"/>
+    <rect x="14" y="3" width="680" height="411" fill="url(#slDots)"/>
+    <g fill="#CE741F" opacity="0.20" class="drift2"><circle cx="18.0" cy="150.0" r="1.98"/><circle cx="34.0" cy="150.0" r="1.76"/><circle cx="50.0" cy="150.0" r="1.54"/><circle cx="66.0" cy="150.0" r="1.32"/><circle cx="82.0" cy="150.0" r="1.10"/><circle cx="98.0" cy="150.0" r="0.88"/><circle cx="26.0" cy="166.0" r="2.14"/><circle cx="42.0" cy="166.0" r="1.92"/><circle cx="58.0" cy="166.0" r="1.70"/><circle cx="74.0" cy="166.0" r="1.48"/><circle cx="90.0" cy="166.0" r="1.26"/><circle cx="106.0" cy="166.0" r="1.04"/><circle cx="122.0" cy="166.0" r="0.82"/><circle cx="18.0" cy="182.0" r="2.30"/><circle cx="34.0" cy="182.0" r="2.08"/><circle cx="50.0" cy="182.0" r="1.86"/><circle cx="66.0" cy="182.0" r="1.64"/><circle cx="82.0" cy="182.0" r="1.42"/><circle cx="98.0" cy="182.0" r="1.20"/><circle cx="114.0" cy="182.0" r="0.98"/><circle cx="130.0" cy="182.0" r="0.76"/><circle cx="26.0" cy="198.0" r="2.46"/><circle cx="42.0" cy="198.0" r="2.24"/><circle cx="58.0" cy="198.0" r="2.02"/><circle cx="74.0" cy="198.0" r="1.80"/><circle cx="90.0" cy="198.0" r="1.58"/><circle cx="106.0" cy="198.0" r="1.36"/><circle cx="122.0" cy="198.0" r="1.14"/><circle cx="138.0" cy="198.0" r="0.92"/><circle cx="18.0" cy="214.0" r="2.63"/><circle cx="34.0" cy="214.0" r="2.41"/><circle cx="50.0" cy="214.0" r="2.19"/><circle cx="66.0" cy="214.0" r="1.97"/><circle cx="82.0" cy="214.0" r="1.75"/><circle cx="98.0" cy="214.0" r="1.53"/><circle cx="114.0" cy="214.0" r="1.31"/><circle cx="130.0" cy="214.0" r="1.09"/><circle cx="146.0" cy="214.0" r="0.87"/><circle cx="26.0" cy="230.0" r="2.79"/><circle cx="42.0" cy="230.0" r="2.57"/><circle cx="58.0" cy="230.0" r="2.35"/><circle cx="74.0" cy="230.0" r="2.13"/><circle cx="90.0" cy="230.0" r="1.91"/><circle cx="106.0" cy="230.0" r="1.69"/><circle cx="122.0" cy="230.0" r="1.47"/><circle cx="138.0" cy="230.0" r="1.25"/><circle cx="154.0" cy="230.0" r="1.03"/><circle cx="170.0" cy="230.0" r="0.81"/><circle cx="18.0" cy="246.0" r="2.95"/><circle cx="34.0" cy="246.0" r="2.73"/><circle cx="50.0" cy="246.0" r="2.51"/><circle cx="66.0" cy="246.0" r="2.29"/><circle cx="82.0" cy="246.0" r="2.07"/><circle cx="98.0" cy="246.0" r="1.85"/><circle cx="114.0" cy="246.0" r="1.63"/><circle cx="130.0" cy="246.0" r="1.41"/><circle cx="146.0" cy="246.0" r="1.19"/><circle cx="162.0" cy="246.0" r="0.97"/><circle cx="26.0" cy="262.0" r="3.11"/><circle cx="42.0" cy="262.0" r="2.89"/><circle cx="58.0" cy="262.0" r="2.67"/><circle cx="74.0" cy="262.0" r="2.45"/><circle cx="90.0" cy="262.0" r="2.23"/><circle cx="106.0" cy="262.0" r="2.01"/><circle cx="122.0" cy="262.0" r="1.79"/><circle cx="138.0" cy="262.0" r="1.57"/><circle cx="154.0" cy="262.0" r="1.35"/><circle cx="170.0" cy="262.0" r="1.13"/><circle cx="186.0" cy="262.0" r="0.91"/><circle cx="18.0" cy="278.0" r="3.27"/><circle cx="34.0" cy="278.0" r="3.05"/><circle cx="50.0" cy="278.0" r="2.83"/><circle cx="66.0" cy="278.0" r="2.61"/><circle cx="82.0" cy="278.0" r="2.39"/><circle cx="98.0" cy="278.0" r="2.17"/><circle cx="114.0" cy="278.0" r="1.95"/><circle cx="130.0" cy="278.0" r="1.73"/><circle cx="146.0" cy="278.0" r="1.51"/><circle cx="162.0" cy="278.0" r="1.29"/><circle cx="178.0" cy="278.0" r="1.07"/><circle cx="194.0" cy="278.0" r="0.85"/><circle cx="26.0" cy="294.0" r="3.43"/><circle cx="42.0" cy="294.0" r="3.21"/><circle cx="58.0" cy="294.0" r="2.99"/><circle cx="74.0" cy="294.0" r="2.77"/><circle cx="90.0" cy="294.0" r="2.55"/><circle cx="106.0" cy="294.0" r="2.33"/><circle cx="122.0" cy="294.0" r="2.11"/><circle cx="138.0" cy="294.0" r="1.89"/><circle cx="154.0" cy="294.0" r="1.67"/><circle cx="170.0" cy="294.0" r="1.45"/><circle cx="186.0" cy="294.0" r="1.23"/><circle cx="202.0" cy="294.0" r="1.01"/><circle cx="18.0" cy="310.0" r="3.59"/><circle cx="34.0" cy="310.0" r="3.37"/><circle cx="50.0" cy="310.0" r="3.15"/><circle cx="66.0" cy="310.0" r="2.93"/><circle cx="82.0" cy="310.0" r="2.71"/><circle cx="98.0" cy="310.0" r="2.49"/><circle cx="114.0" cy="310.0" r="2.27"/><circle cx="130.0" cy="310.0" r="2.05"/><circle cx="146.0" cy="310.0" r="1.83"/><circle cx="162.0" cy="310.0" r="1.61"/><circle cx="178.0" cy="310.0" r="1.39"/><circle cx="194.0" cy="310.0" r="1.17"/><circle cx="26.0" cy="326.0" r="3.75"/><circle cx="42.0" cy="326.0" r="3.53"/><circle cx="58.0" cy="326.0" r="3.31"/><circle cx="74.0" cy="326.0" r="3.09"/><circle cx="90.0" cy="326.0" r="2.87"/><circle cx="106.0" cy="326.0" r="2.65"/><circle cx="122.0" cy="326.0" r="2.43"/><circle cx="138.0" cy="326.0" r="2.21"/><circle cx="154.0" cy="326.0" r="1.99"/><circle cx="170.0" cy="326.0" r="1.77"/><circle cx="186.0" cy="326.0" r="1.55"/><circle cx="202.0" cy="326.0" r="1.33"/><circle cx="18.0" cy="342.0" r="3.92"/><circle cx="34.0" cy="342.0" r="3.70"/><circle cx="50.0" cy="342.0" r="3.48"/><circle cx="66.0" cy="342.0" r="3.26"/><circle cx="82.0" cy="342.0" r="3.04"/><circle cx="98.0" cy="342.0" r="2.82"/><circle cx="114.0" cy="342.0" r="2.60"/><circle cx="130.0" cy="342.0" r="2.38"/><circle cx="146.0" cy="342.0" r="2.16"/><circle cx="162.0" cy="342.0" r="1.94"/><circle cx="178.0" cy="342.0" r="1.72"/><circle cx="194.0" cy="342.0" r="1.50"/><circle cx="26.0" cy="358.0" r="4.08"/><circle cx="42.0" cy="358.0" r="3.86"/><circle cx="58.0" cy="358.0" r="3.64"/><circle cx="74.0" cy="358.0" r="3.42"/><circle cx="90.0" cy="358.0" r="3.20"/><circle cx="106.0" cy="358.0" r="2.98"/><circle cx="122.0" cy="358.0" r="2.76"/><circle cx="138.0" cy="358.0" r="2.54"/><circle cx="154.0" cy="358.0" r="2.32"/><circle cx="170.0" cy="358.0" r="2.10"/><circle cx="186.0" cy="358.0" r="1.88"/><circle cx="202.0" cy="358.0" r="1.66"/><circle cx="18.0" cy="374.0" r="4.24"/><circle cx="34.0" cy="374.0" r="4.02"/><circle cx="50.0" cy="374.0" r="3.80"/><circle cx="66.0" cy="374.0" r="3.58"/><circle cx="82.0" cy="374.0" r="3.36"/><circle cx="98.0" cy="374.0" r="3.14"/><circle cx="114.0" cy="374.0" r="2.92"/><circle cx="130.0" cy="374.0" r="2.70"/><circle cx="146.0" cy="374.0" r="2.48"/><circle cx="162.0" cy="374.0" r="2.26"/><circle cx="178.0" cy="374.0" r="2.04"/><circle cx="194.0" cy="374.0" r="1.82"/><circle cx="26.0" cy="390.0" r="4.40"/><circle cx="42.0" cy="390.0" r="4.18"/><circle cx="58.0" cy="390.0" r="3.96"/><circle cx="74.0" cy="390.0" r="3.74"/><circle cx="90.0" cy="390.0" r="3.52"/><circle cx="106.0" cy="390.0" r="3.30"/><circle cx="122.0" cy="390.0" r="3.08"/><circle cx="138.0" cy="390.0" r="2.86"/><circle cx="154.0" cy="390.0" r="2.64"/><circle cx="170.0" cy="390.0" r="2.42"/><circle cx="186.0" cy="390.0" r="2.20"/><circle cx="202.0" cy="390.0" r="1.98"/></g>
+
+    <rect x="14" y="3" width="680" height="66" fill="url(#slBand)"/>
+    <text x="34" y="29" class="mono" font-size="10.2" font-weight="900" letter-spacing="1.4" fill="#FFF3E0">SOCIAL LINK // 0 · THE FOOL → XXI · THE WORLD</text>
+    <text x="34" y="55" class="sans" font-size="22" font-weight="900" font-style="italic" fill="#FFFFFF">AESTHETIC &amp; MEMORIES <tspan font-size="13.5" font-style="normal" font-weight="700" fill="#E6F2FF">· 色彩と趣味</tspan></text>
+    <text x="672" y="29" text-anchor="end" class="mono" font-size="10" font-weight="900" letter-spacing="1.2" fill="#FFFFFF">RANK MAX · 10 / 10</text>
+    <polygon points="480,44 485,52 475,52" fill="#CE741F"/> <polygon points="498,44 503,52 493,52" fill="#CE741F"/> <polygon points="516,44 521,52 511,52" fill="#CE741F"/> <polygon points="534,44 539,52 529,52" fill="#CE741F"/> <polygon points="552,44 557,52 547,52" fill="#CE741F"/> <polygon points="570,44 575,52 565,52" fill="#FFFFFF"/> <polygon points="588,44 593,52 583,52" fill="#FFFFFF"/> <polygon points="606,44 611,52 601,52" fill="#FFFFFF"/> <polygon points="624,44 629,52 619,52" fill="#FFFFFF"/> <polygon points="642,44 647,52 637,52" fill="#FFFFFF"/>
+
+    <text x="36" y="94" class="mono" font-size="10.2" font-weight="900" letter-spacing="1.4" fill="#0A1730">AUTHENTIC P3 PRINT PALETTE</text>
+    
+        <g transform="translate(34,104)">
+          <rect x="3" y="3" width="310" height="48" fill="#0A1730" opacity="0.45"/>
+          <rect x="0" y="0" width="310" height="48" fill="#FFFFFF" stroke="#0B2459" stroke-width="1.4"/>
+          <rect x="9" y="9" width="30" height="30" fill="#0B1B38" stroke="#0B2459" stroke-width="1"/>
+          <text x="50" y="21.5" class="mono" font-size="10.8" font-weight="900" fill="#0A1730">PRUSSIAN NIGHT</text>
+          <text x="50" y="36.5" class="mono" font-size="9.5" fill="#5C78A3">#0B1B38 · Matte Dark Hour</text>
+        </g>
+        <g transform="translate(358,104)">
+          <rect x="3" y="3" width="310" height="48" fill="#0A1730" opacity="0.45"/>
+          <rect x="0" y="0" width="310" height="48" fill="#FFFFFF" stroke="#0B2459" stroke-width="1.4"/>
+          <rect x="9" y="9" width="30" height="30" fill="#1B55B0" stroke="#0B2459" stroke-width="1"/>
+          <text x="50" y="21.5" class="mono" font-size="10.8" font-weight="900" fill="#0A1730">ROYAL COBALT</text>
+          <text x="50" y="36.5" class="mono" font-size="9.5" fill="#5C78A3">#1B55B0 · P3 Graphic Base</text>
+        </g>
+        <g transform="translate(34,162)">
+          <rect x="3" y="3" width="310" height="48" fill="#0A1730" opacity="0.45"/>
+          <rect x="0" y="0" width="310" height="48" fill="#FFFFFF" stroke="#0B2459" stroke-width="1.4"/>
+          <rect x="9" y="9" width="30" height="30" fill="#2E84C9" stroke="#0B2459" stroke-width="1"/>
+          <text x="50" y="21.5" class="mono" font-size="10.8" font-weight="900" fill="#0A1730">CERULEAN SKY</text>
+          <text x="50" y="36.5" class="mono" font-size="9.5" fill="#5C78A3">#2E84C9 · Original P3 Blue</text>
+        </g>
+        <g transform="translate(358,162)">
+          <rect x="3" y="3" width="310" height="48" fill="#0A1730" opacity="0.45"/>
+          <rect x="0" y="0" width="310" height="48" fill="#FFFFFF" stroke="#0B2459" stroke-width="1.4"/>
+          <rect x="9" y="9" width="30" height="30" fill="#F0F4F9" stroke="#0B2459" stroke-width="1"/>
+          <text x="50" y="21.5" class="mono" font-size="10.8" font-weight="900" fill="#0A1730">PRINT PAPER</text>
+          <text x="50" y="36.5" class="mono" font-size="9.5" fill="#5C78A3">#F0F4F9 · High-Contrast Ink</text>
+        </g>
+        <g transform="translate(34,220)">
+          <rect x="3" y="3" width="310" height="48" fill="#0A1730" opacity="0.45"/>
+          <rect x="0" y="0" width="310" height="48" fill="#FFFFFF" stroke="#0B2459" stroke-width="1.4"/>
+          <rect x="9" y="9" width="30" height="30" fill="#C81F2F" stroke="#0B2459" stroke-width="1"/>
+          <text x="50" y="21.5" class="mono" font-size="10.8" font-weight="900" fill="#0A1730">S.E.E.S. CRIMSON</text>
+          <text x="50" y="36.5" class="mono" font-size="9.5" fill="#5C78A3">#C81F2F · Armband Accent</text>
+        </g>
+        <g transform="translate(358,220)">
+          <rect x="3" y="3" width="310" height="48" fill="#0A1730" opacity="0.45"/>
+          <rect x="0" y="0" width="310" height="48" fill="#FFFFFF" stroke="#0B2459" stroke-width="1.4"/>
+          <rect x="9" y="9" width="30" height="30" fill="#D98A30" stroke="#0B2459" stroke-width="1"/>
+          <text x="50" y="21.5" class="mono" font-size="10.8" font-weight="900" fill="#0A1730">SUNSET OCHRE</text>
+          <text x="50" y="36.5" class="mono" font-size="9.5" fill="#5C78A3">#D98A30 · Aigis Train Sky</text>
+        </g>
+
+    <line x1="34" y1="286" x2="674" y2="286" stroke="#9BB6D9" stroke-width="1.2"/>
+    <text x="36" y="305" class="mono" font-size="10.2" font-weight="900" letter-spacing="1.4" fill="#B86012">IWATODAI DORM // OFF-DUTY INTERESTS</text>
+    
+        <g transform="translate(34, 314)">
+          <rect x="3" y="3" width="119" height="56" fill="#0A1730" opacity="0.45"/>
+          <rect x="0" y="0" width="119" height="56" fill="#FFFFFF" stroke="#0B2459" stroke-width="1.4"/>
+          <rect x="0" y="0" width="119" height="6" fill="#2578C2"/>
+          <text x="59.5" y="30" text-anchor="middle" class="sans" font-size="14" font-weight="900" fill="#0A1730">自動化</text>
+          <text x="59.5" y="46" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#5C78A3">Automation</text>
+        </g>
+        <g transform="translate(163, 314)">
+          <rect x="3" y="3" width="119" height="56" fill="#0A1730" opacity="0.45"/>
+          <rect x="0" y="0" width="119" height="56" fill="#FFFFFF" stroke="#0B2459" stroke-width="1.4"/>
+          <rect x="0" y="0" width="119" height="6" fill="#CE741F"/>
+          <text x="59.5" y="30" text-anchor="middle" class="sans" font-size="14" font-weight="900" fill="#0A1730">写真</text>
+          <text x="59.5" y="46" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#5C78A3">Photography</text>
+        </g>
+        <g transform="translate(292, 314)">
+          <rect x="3" y="3" width="119" height="56" fill="#0A1730" opacity="0.45"/>
+          <rect x="0" y="0" width="119" height="56" fill="#FFFFFF" stroke="#0B2459" stroke-width="1.4"/>
+          <rect x="0" y="0" width="119" height="6" fill="#C41E2D"/>
+          <text x="59.5" y="30" text-anchor="middle" class="sans" font-size="14" font-weight="900" fill="#0A1730">音楽</text>
+          <text x="59.5" y="46" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#5C78A3">Music</text>
+        </g>
+        <g transform="translate(421, 314)">
+          <rect x="3" y="3" width="119" height="56" fill="#0A1730" opacity="0.45"/>
+          <rect x="0" y="0" width="119" height="56" fill="#FFFFFF" stroke="#0B2459" stroke-width="1.4"/>
+          <rect x="0" y="0" width="119" height="6" fill="#217A70"/>
+          <text x="59.5" y="30" text-anchor="middle" class="sans" font-size="14" font-weight="900" fill="#0A1730">学習</text>
+          <text x="59.5" y="46" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#5C78A3">Learning</text>
+        </g>
+        <g transform="translate(550, 314)">
+          <rect x="3" y="3" width="119" height="56" fill="#0A1730" opacity="0.45"/>
+          <rect x="0" y="0" width="119" height="56" fill="#FFFFFF" stroke="#0B2459" stroke-width="1.4"/>
+          <rect x="0" y="0" width="119" height="6" fill="#1B55B0"/>
+          <text x="59.5" y="30" text-anchor="middle" class="sans" font-size="14" font-weight="900" fill="#0A1730">ゲーム</text>
+          <text x="59.5" y="46" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#5C78A3">Gaming</text>
+        </g>
+
+    <text x="354.0" y="396" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" font-style="italic" fill="#294674">"Until the train reaches its final stop, every line of code is a bond worth keeping."</text>
+  </g>
+  <rect x="14" y="3" width="680" height="411" fill="none" stroke="#0B2459" stroke-width="3.2"/>
+</svg>

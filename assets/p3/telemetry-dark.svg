@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="236" viewBox="0 0 1200 236" fill="none">
+<style>
+  .sans { font-family: 'Segoe UI', 'Trebuchet MS', 'Helvetica Neue', Arial, 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+  .serif { font-family: Georgia, 'Times New Roman', 'Yu Mincho', 'Hiragino Mincho ProN', serif; }
+  .mono { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+  @keyframes dotDrift {
+    0%, 100% { transform: translate(0px, 0px); }
+    50% { transform: translate(8px, -6px); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.30; }
+    50% { opacity: 0.54; }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinRev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes handTick {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes handSlow {
+    from { transform: rotate(30deg); }
+    to { transform: rotate(390deg); }
+  }
+  @keyframes bubbleFloat {
+    0% { transform: translateY(0px); opacity: 0; }
+    18% { opacity: 0.65; }
+    80% { opacity: 0.55; }
+    100% { transform: translateY(-88px); opacity: 0; }
+  }
+  @keyframes pulseRec {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes ribbonSlide {
+    0% { transform: translateX(-180px); opacity: 0; }
+    18% { opacity: 0.22; }
+    82% { opacity: 0.22; }
+    100% { transform: translateX(1260px); opacity: 0; }
+  }
+  @keyframes butterflyFloat {
+    0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+    50% { transform: translate(4px, -9px) rotate(4deg); }
+  }
+  .drift { animation: dotDrift 9s ease-in-out infinite; }
+  .drift2 { animation: dotDrift 12s ease-in-out infinite reverse; }
+  .dpulse { animation: dotPulse 6s ease-in-out infinite; }
+  
+</style>
+<defs>
+
+      
+      <pattern id="tmDots" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="4.0" cy="4.0" r="2.0" fill="#4C9BE0" fill-opacity="0.18"/>
+        <circle cx="12.0" cy="12.0" r="1.64" fill="#4C9BE0" fill-opacity="0.15"/>
+      </pattern>
+      <clipPath id="tmClip"><rect x="3" y="3" width="1191" height="227"/></clipPath>
+    
+</defs>
+  <g clip-path="url(#tmClip)">
+    <rect x="3" y="3" width="1191" height="227" fill="#102854"/>
+    <rect x="3" y="3" width="1191" height="227" fill="url(#tmDots)"/>
+    <g fill="#4C9BE0" opacity="0.26"><circle cx="1054.0" cy="120.0" r="0.84"/><circle cx="1070.0" cy="120.0" r="0.98"/><circle cx="1086.0" cy="120.0" r="1.13"/><circle cx="1102.0" cy="120.0" r="1.27"/><circle cx="1118.0" cy="120.0" r="1.41"/><circle cx="1134.0" cy="120.0" r="1.55"/><circle cx="1150.0" cy="120.0" r="1.70"/><circle cx="1166.0" cy="120.0" r="1.84"/><circle cx="1182.0" cy="120.0" r="1.98"/><circle cx="1014.0" cy="136.0" r="0.82"/><circle cx="1030.0" cy="136.0" r="0.96"/><circle cx="1046.0" cy="136.0" r="1.10"/><circle cx="1062.0" cy="136.0" r="1.24"/><circle cx="1078.0" cy="136.0" r="1.39"/><circle cx="1094.0" cy="136.0" r="1.53"/><circle cx="1110.0" cy="136.0" r="1.67"/><circle cx="1126.0" cy="136.0" r="1.81"/><circle cx="1142.0" cy="136.0" r="1.96"/><circle cx="1158.0" cy="136.0" r="2.10"/><circle cx="1174.0" cy="136.0" r="2.24"/><circle cx="1190.0" cy="136.0" r="2.38"/><circle cx="958.0" cy="152.0" r="0.79"/><circle cx="974.0" cy="152.0" r="0.94"/><circle cx="990.0" cy="152.0" r="1.08"/><circle cx="1006.0" cy="152.0" r="1.22"/><circle cx="1022.0" cy="152.0" r="1.36"/><circle cx="1038.0" cy="152.0" r="1.51"/><circle cx="1054.0" cy="152.0" r="1.65"/><circle cx="1070.0" cy="152.0" r="1.79"/><circle cx="1086.0" cy="152.0" r="1.93"/><circle cx="1102.0" cy="152.0" r="2.07"/><circle cx="1118.0" cy="152.0" r="2.22"/><circle cx="1134.0" cy="152.0" r="2.36"/><circle cx="1150.0" cy="152.0" r="2.50"/><circle cx="1166.0" cy="152.0" r="2.64"/><circle cx="1182.0" cy="152.0" r="2.79"/><circle cx="918.0" cy="168.0" r="0.77"/><circle cx="934.0" cy="168.0" r="0.91"/><circle cx="950.0" cy="168.0" r="1.05"/><circle cx="966.0" cy="168.0" r="1.20"/><circle cx="982.0" cy="168.0" r="1.34"/><circle cx="998.0" cy="168.0" r="1.48"/><circle cx="1014.0" cy="168.0" r="1.62"/><circle cx="1030.0" cy="168.0" r="1.77"/><circle cx="1046.0" cy="168.0" r="1.91"/><circle cx="1062.0" cy="168.0" r="2.05"/><circle cx="1078.0" cy="168.0" r="2.19"/><circle cx="1094.0" cy="168.0" r="2.34"/><circle cx="1110.0" cy="168.0" r="2.48"/><circle cx="1126.0" cy="168.0" r="2.62"/><circle cx="1142.0" cy="168.0" r="2.76"/><circle cx="1158.0" cy="168.0" r="2.91"/><circle cx="1174.0" cy="168.0" r="3.05"/><circle cx="1190.0" cy="168.0" r="3.19"/><circle cx="910.0" cy="184.0" r="1.17"/><circle cx="926.0" cy="184.0" r="1.32"/><circle cx="942.0" cy="184.0" r="1.46"/><circle cx="958.0" cy="184.0" r="1.60"/><circle cx="974.0" cy="184.0" r="1.74"/><circle cx="990.0" cy="184.0" r="1.89"/><circle cx="1006.0" cy="184.0" r="2.03"/><circle cx="1022.0" cy="184.0" r="2.17"/><circle cx="1038.0" cy="184.0" r="2.31"/><circle cx="1054.0" cy="184.0" r="2.45"/><circle cx="1070.0" cy="184.0" r="2.60"/><circle cx="1086.0" cy="184.0" r="2.74"/><circle cx="1102.0" cy="184.0" r="2.88"/><circle cx="1118.0" cy="184.0" r="3.02"/><circle cx="1134.0" cy="184.0" r="3.17"/><circle cx="1150.0" cy="184.0" r="3.31"/><circle cx="1166.0" cy="184.0" r="3.45"/><circle cx="1182.0" cy="184.0" r="3.59"/><circle cx="918.0" cy="200.0" r="1.58"/><circle cx="934.0" cy="200.0" r="1.72"/><circle cx="950.0" cy="200.0" r="1.86"/><circle cx="966.0" cy="200.0" r="2.00"/><circle cx="982.0" cy="200.0" r="2.15"/><circle cx="998.0" cy="200.0" r="2.29"/><circle cx="1014.0" cy="200.0" r="2.43"/><circle cx="1030.0" cy="200.0" r="2.57"/><circle cx="1046.0" cy="200.0" r="2.72"/><circle cx="1062.0" cy="200.0" r="2.86"/><circle cx="1078.0" cy="200.0" r="3.00"/><circle cx="1094.0" cy="200.0" r="3.14"/><circle cx="1110.0" cy="200.0" r="3.28"/><circle cx="1126.0" cy="200.0" r="3.43"/><circle cx="1142.0" cy="200.0" r="3.57"/><circle cx="1158.0" cy="200.0" r="3.71"/><circle cx="1174.0" cy="200.0" r="3.85"/><circle cx="1190.0" cy="200.0" r="4.00"/><circle cx="910.0" cy="216.0" r="1.98"/><circle cx="926.0" cy="216.0" r="2.12"/><circle cx="942.0" cy="216.0" r="2.26"/><circle cx="958.0" cy="216.0" r="2.41"/><circle cx="974.0" cy="216.0" r="2.55"/><circle cx="990.0" cy="216.0" r="2.69"/><circle cx="1006.0" cy="216.0" r="2.83"/><circle cx="1022.0" cy="216.0" r="2.98"/><circle cx="1038.0" cy="216.0" r="3.12"/><circle cx="1054.0" cy="216.0" r="3.26"/><circle cx="1070.0" cy="216.0" r="3.40"/><circle cx="1086.0" cy="216.0" r="3.55"/><circle cx="1102.0" cy="216.0" r="3.69"/><circle cx="1118.0" cy="216.0" r="3.83"/><circle cx="1134.0" cy="216.0" r="3.97"/><circle cx="1150.0" cy="216.0" r="4.12"/><circle cx="1166.0" cy="216.0" r="4.26"/><circle cx="1182.0" cy="216.0" r="4.40"/></g>
+
+    
+        <g transform="translate(24, 22)">
+          <rect x="4" y="4" width="272" height="92" fill="#070E1C" opacity="0.45"/>
+          <rect x="0" y="0" width="272" height="92" fill="#11264C" stroke="#E6EEF8" stroke-width="2"/>
+          <rect x="0" y="0" width="8" height="92" fill="#2E84C9"/>
+          <text x="22" y="23" class="mono" font-size="9.8" font-weight="900" letter-spacing="1.4" fill="#7F9EC4">PUBLIC REPOS</text>
+          <text x="22" y="61" class="sans" font-size="34" font-weight="900" font-style="italic" fill="#F2F6FC">11</text>
+          <text x="22" y="81" class="mono" font-size="9.2" font-weight="800" letter-spacing="0.8" fill="#74B8E8">ACTIVE ARCHIVE</text>
+        </g>
+        <g transform="translate(314, 22)">
+          <rect x="4" y="4" width="272" height="92" fill="#070E1C" opacity="0.45"/>
+          <rect x="0" y="0" width="272" height="92" fill="#11264C" stroke="#E6EEF8" stroke-width="2"/>
+          <rect x="0" y="0" width="8" height="92" fill="#D98A30"/>
+          <text x="22" y="23" class="mono" font-size="9.8" font-weight="900" letter-spacing="1.4" fill="#7F9EC4">STARS EARNED</text>
+          <text x="22" y="61" class="sans" font-size="34" font-weight="900" font-style="italic" fill="#F2F6FC">★ 6</text>
+          <text x="22" y="81" class="mono" font-size="9.2" font-weight="800" letter-spacing="0.8" fill="#F2AE52">COMMUNITY RECOGNITION</text>
+        </g>
+        <g transform="translate(604, 22)">
+          <rect x="4" y="4" width="272" height="92" fill="#070E1C" opacity="0.45"/>
+          <rect x="0" y="0" width="272" height="92" fill="#11264C" stroke="#E6EEF8" stroke-width="2"/>
+          <rect x="0" y="0" width="8" height="92" fill="#C81F2F"/>
+          <text x="22" y="23" class="mono" font-size="9.8" font-weight="900" letter-spacing="1.4" fill="#7F9EC4">FOLLOWERS</text>
+          <text x="22" y="61" class="sans" font-size="34" font-weight="900" font-style="italic" fill="#F2F6FC">7</text>
+          <text x="22" y="81" class="mono" font-size="9.2" font-weight="800" letter-spacing="0.8" fill="#F05865">FOLLOWING 6</text>
+        </g>
+        <g transform="translate(894, 22)">
+          <rect x="4" y="4" width="272" height="92" fill="#070E1C" opacity="0.45"/>
+          <rect x="0" y="0" width="272" height="92" fill="#11264C" stroke="#E6EEF8" stroke-width="2"/>
+          <rect x="0" y="0" width="8" height="92" fill="#3E9B8F"/>
+          <text x="22" y="23" class="mono" font-size="9.8" font-weight="900" letter-spacing="1.4" fill="#7F9EC4">ACTIVE SINCE</text>
+          <text x="22" y="61" class="sans" font-size="34" font-weight="900" font-style="italic" fill="#F2F6FC">2023</text>
+          <text x="22" y="81" class="mono" font-size="9.2" font-weight="800" letter-spacing="0.8" fill="#3E9B8F">UTC+7 · SYNC DEC 23</text>
+        </g>
+
+    <text x="24" y="140" class="mono" font-size="10.2" font-weight="900" letter-spacing="1.6" fill="#F2F6FC">MOST USED LANGUAGES // <tspan fill="#74B8E8">REAL REPO TELEMETRY (AUTO-SYNCED)</tspan></text>
+    <text x="1170" y="140" text-anchor="end" class="mono" font-size="9.5" font-weight="800" fill="#7F9EC4">LAST PUSH: 2026-02 · cmlabs-hris-team5</text>
+
+    <rect x="24" y="152" width="1146" height="22" fill="#070E1C" opacity="0.35"/>
+    <rect x="24.0" y="152" width="645.2" height="22" fill="#1B55B0"/><rect x="669.2" y="152" width="248.7" height="22" fill="#2E84C9"/><rect x="917.9" y="152" width="201.7" height="22" fill="#C81F2F"/><rect x="1119.6" y="152" width="21.8" height="22" fill="#D98A30"/><rect x="1141.3" y="152" width="28.7" height="22" fill="#3E9B8F"/>
+    <rect x="24" y="152" width="1146" height="22" fill="none" stroke="#E6EEF8" stroke-width="1.8"/>
+
+    
+        <g transform="translate(24, 192)">
+          <rect x="0" y="0" width="12" height="12" fill="#1B55B0" stroke="#E6EEF8" stroke-width="1"/>
+          <text x="19" y="10.5" class="mono" font-size="11.2" font-weight="900" fill="#F2F6FC">TypeScript <tspan fill="#7F9EC4" font-weight="700">56.3%</tspan></text>
+        </g>
+        <g transform="translate(219, 192)">
+          <rect x="0" y="0" width="12" height="12" fill="#2E84C9" stroke="#E6EEF8" stroke-width="1"/>
+          <text x="19" y="10.5" class="mono" font-size="11.2" font-weight="900" fill="#F2F6FC">Blade <tspan fill="#7F9EC4" font-weight="700">21.7%</tspan></text>
+        </g>
+        <g transform="translate(374, 192)">
+          <rect x="0" y="0" width="12" height="12" fill="#C81F2F" stroke="#E6EEF8" stroke-width="1"/>
+          <text x="19" y="10.5" class="mono" font-size="11.2" font-weight="900" fill="#F2F6FC">PHP <tspan fill="#7F9EC4" font-weight="700">17.6%</tspan></text>
+        </g>
+        <g transform="translate(529, 192)">
+          <rect x="0" y="0" width="12" height="12" fill="#D98A30" stroke="#E6EEF8" stroke-width="1"/>
+          <text x="19" y="10.5" class="mono" font-size="11.2" font-weight="900" fill="#F2F6FC">Lua <tspan fill="#7F9EC4" font-weight="700">1.9%</tspan></text>
+        </g>
+        <g transform="translate(684, 192)">
+          <rect x="0" y="0" width="12" height="12" fill="#3E9B8F" stroke="#E6EEF8" stroke-width="1"/>
+          <text x="19" y="10.5" class="mono" font-size="11.2" font-weight="900" fill="#F2F6FC">Other <tspan fill="#7F9EC4" font-weight="700">2.5%</tspan></text>
+        </g>
+  </g>
+  <rect x="3" y="3" width="1191" height="227" fill="none" stroke="#E6EEF8" stroke-width="3"/>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520" height="260" viewBox="0 0 520 260" fill="none">
+<style>
+  .sans { font-family: 'Segoe UI', 'Trebuchet MS', 'Helvetica Neue', Arial, 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+  .serif { font-family: Georgia, 'Times New Roman', 'Yu Mincho', 'Hiragino Mincho ProN', serif; }
+  .mono { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+  @keyframes dotDrift {
+    0%, 100% { transform: translate(0px, 0px); }
+    50% { transform: translate(8px, -6px); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.30; }
+    50% { opacity: 0.54; }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinRev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes handTick {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes handSlow {
+    from { transform: rotate(30deg); }
+    to { transform: rotate(390deg); }
+  }
+  @keyframes bubbleFloat {
+    0% { transform: translateY(0px); opacity: 0; }
+    18% { opacity: 0.65; }
+    80% { opacity: 0.55; }
+    100% { transform: translateY(-88px); opacity: 0; }
+  }
+  @keyframes pulseRec {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes ribbonSlide {
+    0% { transform: translateX(-180px); opacity: 0; }
+    18% { opacity: 0.22; }
+    82% { opacity: 0.22; }
+    100% { transform: translateX(1260px); opacity: 0; }
+  }
+  @keyframes butterflyFloat {
+    0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+    50% { transform: translate(4px, -9px) rotate(4deg); }
+  }
+  .drift { animation: dotDrift 9s ease-in-out infinite; }
+  .drift2 { animation: dotDrift 12s ease-in-out infinite reverse; }
+  .dpulse { animation: dotPulse 6s ease-in-out infinite; }
+  
+</style>
+<defs>
+
+      
+      <pattern id="bhDots" width="15" height="15" patternUnits="userSpaceOnUse">
+        <circle cx="3.75" cy="3.75" r="2.0" fill="#4C9BE0" fill-opacity="0.22"/>
+        <circle cx="11.25" cy="11.25" r="1.64" fill="#4C9BE0" fill-opacity="0.19"/>
+      </pattern>
+      <clipPath id="bhClip"><rect x="14" y="3" width="500" height="251"/></clipPath>
+    
+</defs>
+  <g clip-path="url(#bhClip)">
+    <rect x="14" y="3" width="500" height="251" fill="#102854"/>
+    <rect x="14" y="3" width="500" height="251" fill="url(#bhDots)"/>
+    <polygon points="269,0 520,0 520,260 189,260" fill="#C81F2F" opacity="0.90"/>
+    <g fill="#0A1730" opacity="0.30" class="drift"><circle cx="247.0" cy="16.0" r="0.90"/><circle cx="263.0" cy="16.0" r="1.20"/><circle cx="279.0" cy="16.0" r="1.50"/><circle cx="295.0" cy="16.0" r="1.80"/><circle cx="311.0" cy="16.0" r="2.10"/><circle cx="327.0" cy="16.0" r="2.40"/><circle cx="343.0" cy="16.0" r="2.70"/><circle cx="359.0" cy="16.0" r="3.00"/><circle cx="375.0" cy="16.0" r="3.30"/><circle cx="391.0" cy="16.0" r="3.60"/><circle cx="407.0" cy="16.0" r="3.90"/><circle cx="423.0" cy="16.0" r="4.20"/><circle cx="439.0" cy="16.0" r="4.50"/><circle cx="455.0" cy="16.0" r="4.80"/><circle cx="255.0" cy="32.0" r="0.90"/><circle cx="271.0" cy="32.0" r="1.20"/><circle cx="287.0" cy="32.0" r="1.50"/><circle cx="303.0" cy="32.0" r="1.80"/><circle cx="319.0" cy="32.0" r="2.10"/><circle cx="335.0" cy="32.0" r="2.40"/><circle cx="351.0" cy="32.0" r="2.70"/><circle cx="367.0" cy="32.0" r="3.00"/><circle cx="383.0" cy="32.0" r="3.30"/><circle cx="399.0" cy="32.0" r="3.60"/><circle cx="415.0" cy="32.0" r="3.90"/><circle cx="431.0" cy="32.0" r="4.20"/><circle cx="447.0" cy="32.0" r="4.50"/><circle cx="463.0" cy="32.0" r="4.80"/><circle cx="247.0" cy="48.0" r="0.90"/><circle cx="263.0" cy="48.0" r="1.20"/><circle cx="279.0" cy="48.0" r="1.50"/><circle cx="295.0" cy="48.0" r="1.80"/><circle cx="311.0" cy="48.0" r="2.10"/><circle cx="327.0" cy="48.0" r="2.40"/><circle cx="343.0" cy="48.0" r="2.70"/><circle cx="359.0" cy="48.0" r="3.00"/><circle cx="375.0" cy="48.0" r="3.30"/><circle cx="391.0" cy="48.0" r="3.60"/><circle cx="407.0" cy="48.0" r="3.90"/><circle cx="423.0" cy="48.0" r="4.20"/><circle cx="439.0" cy="48.0" r="4.50"/><circle cx="455.0" cy="48.0" r="4.80"/><circle cx="255.0" cy="64.0" r="0.90"/><circle cx="271.0" cy="64.0" r="1.20"/><circle cx="287.0" cy="64.0" r="1.50"/><circle cx="303.0" cy="64.0" r="1.80"/><circle cx="319.0" cy="64.0" r="2.10"/><circle cx="335.0" cy="64.0" r="2.40"/><circle cx="351.0" cy="64.0" r="2.70"/><circle cx="367.0" cy="64.0" r="3.00"/><circle cx="383.0" cy="64.0" r="3.30"/><circle cx="399.0" cy="64.0" r="3.60"/><circle cx="415.0" cy="64.0" r="3.90"/><circle cx="431.0" cy="64.0" r="4.20"/><circle cx="447.0" cy="64.0" r="4.50"/><circle cx="463.0" cy="64.0" r="4.80"/><circle cx="247.0" cy="80.0" r="0.90"/><circle cx="263.0" cy="80.0" r="1.20"/><circle cx="279.0" cy="80.0" r="1.50"/><circle cx="295.0" cy="80.0" r="1.80"/><circle cx="311.0" cy="80.0" r="2.10"/><circle cx="327.0" cy="80.0" r="2.40"/><circle cx="343.0" cy="80.0" r="2.70"/><circle cx="359.0" cy="80.0" r="3.00"/><circle cx="375.0" cy="80.0" r="3.30"/><circle cx="391.0" cy="80.0" r="3.60"/><circle cx="407.0" cy="80.0" r="3.90"/><circle cx="423.0" cy="80.0" r="4.20"/><circle cx="439.0" cy="80.0" r="4.50"/><circle cx="455.0" cy="80.0" r="4.80"/><circle cx="255.0" cy="96.0" r="0.90"/><circle cx="271.0" cy="96.0" r="1.20"/><circle cx="287.0" cy="96.0" r="1.50"/><circle cx="303.0" cy="96.0" r="1.80"/><circle cx="319.0" cy="96.0" r="2.10"/><circle cx="335.0" cy="96.0" r="2.40"/><circle cx="351.0" cy="96.0" r="2.70"/><circle cx="367.0" cy="96.0" r="3.00"/><circle cx="383.0" cy="96.0" r="3.30"/><circle cx="399.0" cy="96.0" r="3.60"/><circle cx="415.0" cy="96.0" r="3.90"/><circle cx="431.0" cy="96.0" r="4.20"/><circle cx="447.0" cy="96.0" r="4.50"/><circle cx="463.0" cy="96.0" r="4.80"/><circle cx="247.0" cy="112.0" r="0.90"/><circle cx="263.0" cy="112.0" r="1.20"/><circle cx="279.0" cy="112.0" r="1.50"/><circle cx="295.0" cy="112.0" r="1.80"/><circle cx="311.0" cy="112.0" r="2.10"/><circle cx="327.0" cy="112.0" r="2.40"/><circle cx="343.0" cy="112.0" r="2.70"/><circle cx="359.0" cy="112.0" r="3.00"/><circle cx="375.0" cy="112.0" r="3.30"/><circle cx="391.0" cy="112.0" r="3.60"/><circle cx="407.0" cy="112.0" r="3.90"/><circle cx="423.0" cy="112.0" r="4.20"/><circle cx="439.0" cy="112.0" r="4.50"/><circle cx="455.0" cy="112.0" r="4.80"/><circle cx="255.0" cy="128.0" r="0.90"/><circle cx="271.0" cy="128.0" r="1.20"/><circle cx="287.0" cy="128.0" r="1.50"/><circle cx="303.0" cy="128.0" r="1.80"/><circle cx="319.0" cy="128.0" r="2.10"/><circle cx="335.0" cy="128.0" r="2.40"/><circle cx="351.0" cy="128.0" r="2.70"/><circle cx="367.0" cy="128.0" r="3.00"/><circle cx="383.0" cy="128.0" r="3.30"/><circle cx="399.0" cy="128.0" r="3.60"/><circle cx="415.0" cy="128.0" r="3.90"/><circle cx="431.0" cy="128.0" r="4.20"/><circle cx="447.0" cy="128.0" r="4.50"/><circle cx="463.0" cy="128.0" r="4.80"/><circle cx="247.0" cy="144.0" r="0.90"/><circle cx="263.0" cy="144.0" r="1.20"/><circle cx="279.0" cy="144.0" r="1.50"/><circle cx="295.0" cy="144.0" r="1.80"/><circle cx="311.0" cy="144.0" r="2.10"/><circle cx="327.0" cy="144.0" r="2.40"/><circle cx="343.0" cy="144.0" r="2.70"/><circle cx="359.0" cy="144.0" r="3.00"/><circle cx="375.0" cy="144.0" r="3.30"/><circle cx="391.0" cy="144.0" r="3.60"/><circle cx="407.0" cy="144.0" r="3.90"/><circle cx="423.0" cy="144.0" r="4.20"/><circle cx="439.0" cy="144.0" r="4.50"/><circle cx="455.0" cy="144.0" r="4.80"/><circle cx="255.0" cy="160.0" r="0.90"/><circle cx="271.0" cy="160.0" r="1.20"/><circle cx="287.0" cy="160.0" r="1.50"/><circle cx="303.0" cy="160.0" r="1.80"/><circle cx="319.0" cy="160.0" r="2.10"/><circle cx="335.0" cy="160.0" r="2.40"/><circle cx="351.0" cy="160.0" r="2.70"/><circle cx="367.0" cy="160.0" r="3.00"/><circle cx="383.0" cy="160.0" r="3.30"/><circle cx="399.0" cy="160.0" r="3.60"/><circle cx="415.0" cy="160.0" r="3.90"/><circle cx="431.0" cy="160.0" r="4.20"/><circle cx="447.0" cy="160.0" r="4.50"/><circle cx="463.0" cy="160.0" r="4.80"/><circle cx="247.0" cy="176.0" r="0.90"/><circle cx="263.0" cy="176.0" r="1.20"/><circle cx="279.0" cy="176.0" r="1.50"/><circle cx="295.0" cy="176.0" r="1.80"/><circle cx="311.0" cy="176.0" r="2.10"/><circle cx="327.0" cy="176.0" r="2.40"/><circle cx="343.0" cy="176.0" r="2.70"/><circle cx="359.0" cy="176.0" r="3.00"/><circle cx="375.0" cy="176.0" r="3.30"/><circle cx="391.0" cy="176.0" r="3.60"/><circle cx="407.0" cy="176.0" r="3.90"/><circle cx="423.0" cy="176.0" r="4.20"/><circle cx="439.0" cy="176.0" r="4.50"/><circle cx="455.0" cy="176.0" r="4.80"/><circle cx="255.0" cy="192.0" r="0.90"/><circle cx="271.0" cy="192.0" r="1.20"/><circle cx="287.0" cy="192.0" r="1.50"/><circle cx="303.0" cy="192.0" r="1.80"/><circle cx="319.0" cy="192.0" r="2.10"/><circle cx="335.0" cy="192.0" r="2.40"/><circle cx="351.0" cy="192.0" r="2.70"/><circle cx="367.0" cy="192.0" r="3.00"/><circle cx="383.0" cy="192.0" r="3.30"/><circle cx="399.0" cy="192.0" r="3.60"/><circle cx="415.0" cy="192.0" r="3.90"/><circle cx="431.0" cy="192.0" r="4.20"/><circle cx="447.0" cy="192.0" r="4.50"/><circle cx="463.0" cy="192.0" r="4.80"/><circle cx="247.0" cy="208.0" r="0.90"/><circle cx="263.0" cy="208.0" r="1.20"/><circle cx="279.0" cy="208.0" r="1.50"/><circle cx="295.0" cy="208.0" r="1.80"/><circle cx="311.0" cy="208.0" r="2.10"/><circle cx="327.0" cy="208.0" r="2.40"/><circle cx="343.0" cy="208.0" r="2.70"/><circle cx="359.0" cy="208.0" r="3.00"/><circle cx="375.0" cy="208.0" r="3.30"/><circle cx="391.0" cy="208.0" r="3.60"/><circle cx="407.0" cy="208.0" r="3.90"/><circle cx="423.0" cy="208.0" r="4.20"/><circle cx="439.0" cy="208.0" r="4.50"/><circle cx="455.0" cy="208.0" r="4.80"/><circle cx="255.0" cy="224.0" r="0.90"/><circle cx="271.0" cy="224.0" r="1.20"/><circle cx="287.0" cy="224.0" r="1.50"/><circle cx="303.0" cy="224.0" r="1.80"/><circle cx="319.0" cy="224.0" r="2.10"/><circle cx="335.0" cy="224.0" r="2.40"/><circle cx="351.0" cy="224.0" r="2.70"/><circle cx="367.0" cy="224.0" r="3.00"/><circle cx="383.0" cy="224.0" r="3.30"/><circle cx="399.0" cy="224.0" r="3.60"/><circle cx="415.0" cy="224.0" r="3.90"/><circle cx="431.0" cy="224.0" r="4.20"/><circle cx="447.0" cy="224.0" r="4.50"/><circle cx="463.0" cy="224.0" r="4.80"/><circle cx="247.0" cy="240.0" r="0.90"/><circle cx="263.0" cy="240.0" r="1.20"/><circle cx="279.0" cy="240.0" r="1.50"/><circle cx="295.0" cy="240.0" r="1.80"/><circle cx="311.0" cy="240.0" r="2.10"/><circle cx="327.0" cy="240.0" r="2.40"/><circle cx="343.0" cy="240.0" r="2.70"/><circle cx="359.0" cy="240.0" r="3.00"/><circle cx="375.0" cy="240.0" r="3.30"/><circle cx="391.0" cy="240.0" r="3.60"/><circle cx="407.0" cy="240.0" r="3.90"/><circle cx="423.0" cy="240.0" r="4.20"/><circle cx="439.0" cy="240.0" r="4.50"/><circle cx="455.0" cy="240.0" r="4.80"/></g>
+
+    <rect x="14" y="3" width="12" height="251" fill="#C81F2F"/>
+
+    <g transform="translate(42, 22)">
+      <path d="M 11,3 H 175 L 167,31 H 3 Z" fill="#070E1C" opacity="0.55"/>
+      <path d="M 8,0 H 172 L 164,28 H 0 Z" fill="#070E1C"/>
+      <text x="86" y="18.5" text-anchor="middle" class="mono" font-size="11" font-weight="900" letter-spacing="1.4" fill="#FFFFFF">HOLD UP! · 1 MORE</text>
+    </g>
+    <text x="498" y="40" text-anchor="end" class="mono" font-size="10.5" font-weight="900" fill="#FFFFFF">TARTARUS · F264</text>
+
+    <text x="45" y="99" class="sans" font-size="35" font-weight="900" font-style="italic" fill="#070E1C" opacity="0.6">ALL-OUT ATTACK</text>
+    <text x="42" y="95" class="sans" font-size="35" font-weight="900" font-style="italic" fill="#FFFFFF">ALL-OUT ATTACK</text>
+    <text x="44" y="122" class="mono" font-size="12.5" font-weight="900" letter-spacing="1.5" fill="#F0F6FC">DONE AND DUSTED // <tspan fill="#FFFFFF">戦績記録</tspan></text>
+
+    <g transform="translate(42, 148)">
+      <rect x="3" y="3" width="212" height="46" fill="#070E1C" opacity="0.5"/>
+      <rect x="0" y="0" width="212" height="46" fill="#11264C" stroke="#E6EEF8" stroke-width="1.6"/>
+      <text x="14" y="18" class="mono" font-size="9" font-weight="900" fill="#7F9EC4">LATEST DEPLOY</text>
+      <text x="14" y="36" class="mono" font-size="11.5" font-weight="900" fill="#74B8E8">cmlabs-hris-team5</text>
+
+      <rect x="227" y="3" width="212" height="46" fill="#070E1C" opacity="0.5"/>
+      <rect x="224" y="0" width="212" height="46" fill="#070E1C"/>
+      <text x="238" y="18" class="mono" font-size="9" font-weight="900" fill="#A7C4E8">COMMIT ETHOS</text>
+      <text x="238" y="36" class="mono" font-size="12" font-weight="900" fill="#FFFFFF">CLEAN · DAILY · SHIP</text>
+    </g>
+
+    <rect x="42" y="210" width="320" height="28" fill="#F0F4F9"/>
+    <text x="54" y="229" class="serif" font-size="12.5" font-weight="700" font-style="italic" fill="#0A1730">「数字は嘘をつかない」— Numbers don't lie.</text>
+  </g>
+  <rect x="14" y="3" width="500" height="251" fill="none" stroke="#E6EEF8" stroke-width="3.2"/>
+</svg>

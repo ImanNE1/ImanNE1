@@ -1,43 +1,46 @@
-# Nama dari GitHub Action
-name: Generate Snake Animation
+# GitHub Action: Update Persona 3 Profile (Calendar, Moon Phase, Live Stats) & Contribution Snake
+name: Update Persona 3 Profile & Snake
 
-# Pemicu Action
 on:
   schedule:
-    # Berjalan setiap 12 jam
+    # Berjalan setiap 12 jam (00:00 & 12:00 UTC -> 07:00 & 19:00 WIB)
     - cron: "0 */12 * * *"
   workflow_dispatch:
 
-# Pekerjaan yang akan dilakukan
 jobs:
   generate:
     runs-on: ubuntu-latest
     permissions:
-      # Izin untuk menulis ke repositori
       contents: write
     steps:
-      # Step 1: Checkout repositori Anda
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      # Step 2: Membuat file animasi snake
-      - uses: Platane/snk@v3
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update Persona 3 Calendar, Moon Phase & Live GitHub Telemetry
+        env:
+          GITHUB_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update_p3_profile.py
+
+      - name: Generate Persona 3 Contribution Snake
+        uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            github-contribution-grid-snake.svg?color_snake=%2322B2C2&color_dots=%23F7F1DF,%23FCE7A2,%23F3C65F,%23E09E24,%23B5720C
-            github-contribution-grid-snake-dark.svg?color_snake=%23F4C860&color_dots=%23161F2C,%231C4552,%23227280,%232B9EA8,%234BD0D9
+            github-contribution-grid-snake.svg?color_snake=%23B81D2B&color_dots=%23E4EDF7,%23B7D3F0,%236FA7E0,%23296EC4,%230F3C8A
+            github-contribution-grid-snake-dark.svg?color_snake=%23C81F2F&color_dots=%2313223D,%231C4480,%232468BD,%233C95D9,%238ECDF2
 
-      # Step 3: Menggunakan Git untuk menyimpan file yang baru dibuat
-      - name: Commit and push new snake files
+      - name: Commit and push updated Persona 3 assets
         run: |
-          # Konfigurasi identitas git untuk bot actions
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          # Tambahkan semua file baru ke staging
-          git add .
-          # Cek apakah ada perubahan, jika ya, lakukan commit dan push
-          if ! git diff-index --quiet HEAD; then
-            git commit -m "Generate Contribution Snake"
+          git add assets/p3 github-contribution-grid-snake.svg github-contribution-grid-snake-dark.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(p3): sync Dark Hour calendar, moon phase, telemetry & snake"
             git push
           else
             echo "No changes to commit"

@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="284" viewBox="0 0 1200 284" fill="none">
+<style>
+  .sans { font-family: 'Segoe UI', 'Trebuchet MS', 'Helvetica Neue', Arial, 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+  .serif { font-family: Georgia, 'Times New Roman', 'Yu Mincho', 'Hiragino Mincho ProN', serif; }
+  .mono { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+  @keyframes dotDrift {
+    0%, 100% { transform: translate(0px, 0px); }
+    50% { transform: translate(8px, -6px); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.30; }
+    50% { opacity: 0.54; }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinRev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes handTick {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes handSlow {
+    from { transform: rotate(30deg); }
+    to { transform: rotate(390deg); }
+  }
+  @keyframes bubbleFloat {
+    0% { transform: translateY(0px); opacity: 0; }
+    18% { opacity: 0.65; }
+    80% { opacity: 0.55; }
+    100% { transform: translateY(-88px); opacity: 0; }
+  }
+  @keyframes pulseRec {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes ribbonSlide {
+    0% { transform: translateX(-180px); opacity: 0; }
+    18% { opacity: 0.22; }
+    82% { opacity: 0.22; }
+    100% { transform: translateX(1260px); opacity: 0; }
+  }
+  @keyframes butterflyFloat {
+    0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+    50% { transform: translate(4px, -9px) rotate(4deg); }
+  }
+  .drift { animation: dotDrift 9s ease-in-out infinite; }
+  .drift2 { animation: dotDrift 12s ease-in-out infinite reverse; }
+  .dpulse { animation: dotPulse 6s ease-in-out infinite; }
+  
+</style>
+<defs>
+
+      
+      <pattern id="skDots" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="4.0" cy="4.0" r="2.0" fill="#4C9BE0" fill-opacity="0.18"/>
+        <circle cx="12.0" cy="12.0" r="1.64" fill="#4C9BE0" fill-opacity="0.15"/>
+      </pattern>
+      <clipPath id="skClip"><rect x="3" y="3" width="1191" height="275"/></clipPath>
+    
+</defs>
+  <g clip-path="url(#skClip)">
+    <rect x="3" y="3" width="1191" height="275" fill="#102854"/>
+    <rect x="3" y="3" width="1191" height="275" fill="url(#skDots)"/>
+    
+        <g>
+          <rect x="28" y="26" width="368" height="240" fill="#070E1C" opacity="0.55"/>
+          <rect x="22" y="20" width="368" height="240" fill="#11264C" stroke="#E6EEF8" stroke-width="2.4"/>
+          <rect x="28" y="26" width="356" height="228" fill="none" stroke="#2E84C9" stroke-width="1.2" opacity="0.7"/>
+          <rect x="22" y="20" width="368" height="34" fill="#2E84C9"/>
+          <text x="38" y="42" class="serif" font-size="14" font-weight="700" letter-spacing="1.8" fill="#FFFFFF">0 · THE FOOL</text>
+          <path d="M 310,26 H 380 L 374,48 H 304 Z" fill="#070E1C"/>
+          <text x="342" y="41" text-anchor="middle" class="mono" font-size="9.8" font-weight="900" fill="#FFFFFF">SP 12</text>
+
+          <g fill="#2E84C9" opacity="0.22"><circle cx="332.0" cy="146.0" r="1.12"/><circle cx="347.0" cy="146.0" r="1.51"/><circle cx="362.0" cy="146.0" r="1.89"/><circle cx="324.5" cy="161.0" r="1.12"/><circle cx="339.5" cy="161.0" r="1.51"/><circle cx="354.5" cy="161.0" r="1.89"/><circle cx="369.5" cy="161.0" r="2.28"/><circle cx="302.0" cy="176.0" r="1.12"/><circle cx="317.0" cy="176.0" r="1.51"/><circle cx="332.0" cy="176.0" r="1.89"/><circle cx="347.0" cy="176.0" r="2.28"/><circle cx="362.0" cy="176.0" r="2.66"/><circle cx="294.5" cy="191.0" r="1.12"/><circle cx="309.5" cy="191.0" r="1.51"/><circle cx="324.5" cy="191.0" r="1.89"/><circle cx="339.5" cy="191.0" r="2.28"/><circle cx="354.5" cy="191.0" r="2.66"/><circle cx="369.5" cy="191.0" r="3.05"/><circle cx="272.0" cy="206.0" r="1.12"/><circle cx="287.0" cy="206.0" r="1.51"/><circle cx="302.0" cy="206.0" r="1.89"/><circle cx="317.0" cy="206.0" r="2.28"/><circle cx="332.0" cy="206.0" r="2.66"/><circle cx="347.0" cy="206.0" r="3.05"/><circle cx="362.0" cy="206.0" r="3.43"/><circle cx="279.5" cy="221.0" r="1.51"/><circle cx="294.5" cy="221.0" r="1.89"/><circle cx="309.5" cy="221.0" r="2.28"/><circle cx="324.5" cy="221.0" r="2.66"/><circle cx="339.5" cy="221.0" r="3.05"/><circle cx="354.5" cy="221.0" r="3.43"/><circle cx="369.5" cy="221.0" r="3.81"/><circle cx="272.0" cy="236.0" r="1.89"/><circle cx="287.0" cy="236.0" r="2.28"/><circle cx="302.0" cy="236.0" r="2.66"/><circle cx="317.0" cy="236.0" r="3.05"/><circle cx="332.0" cy="236.0" r="3.43"/><circle cx="347.0" cy="236.0" r="3.81"/><circle cx="362.0" cy="236.0" r="4.20"/></g>
+          
+        <g transform="translate(68,96)">
+          <circle r="24" fill="none" stroke="#2E84C9" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <path d="M -9,-12 C -15,6 -8,14 0,14 C 8,14 15,6 9,-12" stroke="#F2F6FC" stroke-width="2.4" fill="none"/>
+          <line x1="-11" y1="-10" x2="11" y2="-10" stroke="#2E84C9" stroke-width="2"/>
+          <line x1="-4" y1="-10" x2="-4" y2="12" stroke="#F2F6FC" stroke-width="1.2"/>
+          <line x1="0" y1="-10" x2="0" y2="13" stroke="#F2F6FC" stroke-width="1.2"/>
+          <line x1="4" y1="-10" x2="4" y2="12" stroke="#F2F6FC" stroke-width="1.2"/>
+        </g>
+          <text x="104" y="96" class="sans" font-size="25" font-weight="900" font-style="italic" fill="#F2F6FC">ORPHEUS</text>
+          <text x="104" y="116" class="sans" font-size="12" font-weight="700" fill="#7F9EC4">オルフェウス · Frontend &amp; Mobile</text>
+
+          <line x1="42" y1="134" x2="370" y2="134" stroke="#2D5BA0" stroke-width="1.2"/>
+          <path d="M 47,146 H 372 L 365,178 H 40 Z" fill="#163161" stroke="#2D5BA0" stroke-width="1"/>
+          <text x="206.0" y="166" text-anchor="middle" class="mono" font-size="10.8" font-weight="800" fill="#F2F6FC">React · Next.js · Vue · Angular · Flutter</text>
+
+          <text x="44" y="204" class="sans" font-size="12.6" fill="#BDD1EB">Composes clean, responsive, friction-free</text>
+          <text x="44" y="223" class="sans" font-size="12.6" fill="#BDD1EB">interfaces across web &amp; mobile platforms.</text>
+
+          <text x="44" y="245" class="mono" font-size="9.8" font-weight="900" letter-spacing="1.2" fill="#74B8E8">★ ★ ★ ★ ★  MAX AFFINITY</text>
+        </g>
+        <g>
+          <rect x="420" y="26" width="368" height="240" fill="#070E1C" opacity="0.55"/>
+          <rect x="414" y="20" width="368" height="240" fill="#11264C" stroke="#E6EEF8" stroke-width="2.4"/>
+          <rect x="420" y="26" width="356" height="228" fill="none" stroke="#C81F2F" stroke-width="1.2" opacity="0.7"/>
+          <rect x="414" y="20" width="368" height="34" fill="#C81F2F"/>
+          <text x="430" y="42" class="serif" font-size="14" font-weight="700" letter-spacing="1.8" fill="#FFFFFF">XIII · DEATH</text>
+          <path d="M 702,26 H 772 L 766,48 H 696 Z" fill="#070E1C"/>
+          <text x="734" y="41" text-anchor="middle" class="mono" font-size="9.8" font-weight="900" fill="#FFFFFF">SP 24</text>
+
+          <g fill="#C81F2F" opacity="0.22"><circle cx="724.0" cy="146.0" r="1.12"/><circle cx="739.0" cy="146.0" r="1.51"/><circle cx="754.0" cy="146.0" r="1.89"/><circle cx="716.5" cy="161.0" r="1.12"/><circle cx="731.5" cy="161.0" r="1.51"/><circle cx="746.5" cy="161.0" r="1.89"/><circle cx="761.5" cy="161.0" r="2.28"/><circle cx="694.0" cy="176.0" r="1.12"/><circle cx="709.0" cy="176.0" r="1.51"/><circle cx="724.0" cy="176.0" r="1.89"/><circle cx="739.0" cy="176.0" r="2.28"/><circle cx="754.0" cy="176.0" r="2.66"/><circle cx="686.5" cy="191.0" r="1.12"/><circle cx="701.5" cy="191.0" r="1.51"/><circle cx="716.5" cy="191.0" r="1.89"/><circle cx="731.5" cy="191.0" r="2.28"/><circle cx="746.5" cy="191.0" r="2.66"/><circle cx="761.5" cy="191.0" r="3.05"/><circle cx="664.0" cy="206.0" r="1.12"/><circle cx="679.0" cy="206.0" r="1.51"/><circle cx="694.0" cy="206.0" r="1.89"/><circle cx="709.0" cy="206.0" r="2.28"/><circle cx="724.0" cy="206.0" r="2.66"/><circle cx="739.0" cy="206.0" r="3.05"/><circle cx="754.0" cy="206.0" r="3.43"/><circle cx="671.5" cy="221.0" r="1.51"/><circle cx="686.5" cy="221.0" r="1.89"/><circle cx="701.5" cy="221.0" r="2.28"/><circle cx="716.5" cy="221.0" r="2.66"/><circle cx="731.5" cy="221.0" r="3.05"/><circle cx="746.5" cy="221.0" r="3.43"/><circle cx="761.5" cy="221.0" r="3.81"/><circle cx="664.0" cy="236.0" r="1.89"/><circle cx="679.0" cy="236.0" r="2.28"/><circle cx="694.0" cy="236.0" r="2.66"/><circle cx="709.0" cy="236.0" r="3.05"/><circle cx="724.0" cy="236.0" r="3.43"/><circle cx="739.0" cy="236.0" r="3.81"/><circle cx="754.0" cy="236.0" r="4.20"/></g>
+          
+        <g transform="translate(460,96)">
+          <circle r="24" fill="none" stroke="#C81F2F" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polygon points="0,-15 11,-4 7,14 -7,14 -11,-4" fill="none" stroke="#F2F6FC" stroke-width="2"/>
+          <line x1="0" y1="-15" x2="0" y2="14" stroke="#C81F2F" stroke-width="2.4"/>
+          <line x1="-9" y1="-4" x2="9" y2="-4" stroke="#C81F2F" stroke-width="2"/>
+        </g>
+          <text x="496" y="96" class="sans" font-size="25" font-weight="900" font-style="italic" fill="#F2F6FC">THANATOS</text>
+          <text x="496" y="116" class="sans" font-size="12" font-weight="700" fill="#7F9EC4">タナトス · Backend &amp; Automation</text>
+
+          <line x1="434" y1="134" x2="762" y2="134" stroke="#2D5BA0" stroke-width="1.2"/>
+          <path d="M 439,146 H 764 L 757,178 H 432 Z" fill="#163161" stroke="#2D5BA0" stroke-width="1"/>
+          <text x="598.0" y="166" text-anchor="middle" class="mono" font-size="10.8" font-weight="800" fill="#F2F6FC">Node.js · Go · Python · FastAPI · Laravel</text>
+
+          <text x="436" y="204" class="sans" font-size="12.6" fill="#BDD1EB">Cuts down manual toil with resilient APIs,</text>
+          <text x="436" y="223" class="sans" font-size="12.6" fill="#BDD1EB">clean services, and smart automation.</text>
+
+          <text x="436" y="245" class="mono" font-size="9.8" font-weight="900" letter-spacing="1.2" fill="#F05865">★ ★ ★ ★ ★  MAX AFFINITY</text>
+        </g>
+        <g>
+          <rect x="812" y="26" width="368" height="240" fill="#070E1C" opacity="0.55"/>
+          <rect x="806" y="20" width="368" height="240" fill="#11264C" stroke="#E6EEF8" stroke-width="2.4"/>
+          <rect x="812" y="26" width="356" height="228" fill="none" stroke="#D98A30" stroke-width="1.2" opacity="0.7"/>
+          <rect x="806" y="20" width="368" height="34" fill="#D98A30"/>
+          <text x="822" y="42" class="serif" font-size="14" font-weight="700" letter-spacing="1.8" fill="#FFFFFF">XX · JUDGEMENT</text>
+          <path d="M 1094,26 H 1164 L 1158,48 H 1088 Z" fill="#070E1C"/>
+          <text x="1126" y="41" text-anchor="middle" class="mono" font-size="9.8" font-weight="900" fill="#FFFFFF">THEURGY</text>
+
+          <g fill="#D98A30" opacity="0.22"><circle cx="1116.0" cy="146.0" r="1.12"/><circle cx="1131.0" cy="146.0" r="1.51"/><circle cx="1146.0" cy="146.0" r="1.89"/><circle cx="1108.5" cy="161.0" r="1.12"/><circle cx="1123.5" cy="161.0" r="1.51"/><circle cx="1138.5" cy="161.0" r="1.89"/><circle cx="1153.5" cy="161.0" r="2.28"/><circle cx="1086.0" cy="176.0" r="1.12"/><circle cx="1101.0" cy="176.0" r="1.51"/><circle cx="1116.0" cy="176.0" r="1.89"/><circle cx="1131.0" cy="176.0" r="2.28"/><circle cx="1146.0" cy="176.0" r="2.66"/><circle cx="1078.5" cy="191.0" r="1.12"/><circle cx="1093.5" cy="191.0" r="1.51"/><circle cx="1108.5" cy="191.0" r="1.89"/><circle cx="1123.5" cy="191.0" r="2.28"/><circle cx="1138.5" cy="191.0" r="2.66"/><circle cx="1153.5" cy="191.0" r="3.05"/><circle cx="1056.0" cy="206.0" r="1.12"/><circle cx="1071.0" cy="206.0" r="1.51"/><circle cx="1086.0" cy="206.0" r="1.89"/><circle cx="1101.0" cy="206.0" r="2.28"/><circle cx="1116.0" cy="206.0" r="2.66"/><circle cx="1131.0" cy="206.0" r="3.05"/><circle cx="1146.0" cy="206.0" r="3.43"/><circle cx="1063.5" cy="221.0" r="1.51"/><circle cx="1078.5" cy="221.0" r="1.89"/><circle cx="1093.5" cy="221.0" r="2.28"/><circle cx="1108.5" cy="221.0" r="2.66"/><circle cx="1123.5" cy="221.0" r="3.05"/><circle cx="1138.5" cy="221.0" r="3.43"/><circle cx="1153.5" cy="221.0" r="3.81"/><circle cx="1056.0" cy="236.0" r="1.89"/><circle cx="1071.0" cy="236.0" r="2.28"/><circle cx="1086.0" cy="236.0" r="2.66"/><circle cx="1101.0" cy="236.0" r="3.05"/><circle cx="1116.0" cy="236.0" r="3.43"/><circle cx="1131.0" cy="236.0" r="3.81"/><circle cx="1146.0" cy="236.0" r="4.20"/></g>
+          
+        <g transform="translate(852,96)">
+          <circle r="24" fill="none" stroke="#D98A30" stroke-width="2"/>
+          <polygon points="0,-16 4,-4 16,0 4,4 0,16 -4,4 -16,0 -4,-4" fill="#F2F6FC"/>
+          <circle r="4" fill="#D98A30"/>
+        </g>
+          <text x="888" y="96" class="sans" font-size="25" font-weight="900" font-style="italic" fill="#F2F6FC">MESSIAH</text>
+          <text x="888" y="116" class="sans" font-size="12" font-weight="700" fill="#7F9EC4">メサイア · Cloud &amp; Architecture</text>
+
+          <line x1="826" y1="134" x2="1154" y2="134" stroke="#2D5BA0" stroke-width="1.2"/>
+          <path d="M 831,146 H 1156 L 1149,178 H 824 Z" fill="#163161" stroke="#2D5BA0" stroke-width="1"/>
+          <text x="990.0" y="166" text-anchor="middle" class="mono" font-size="10.8" font-weight="800" fill="#F2F6FC">AWS · GCP · Docker · PostgreSQL · Linux</text>
+
+          <text x="828" y="204" class="sans" font-size="12.6" fill="#BDD1EB">Anchors scale, reliability, and uptime —</text>
+          <text x="828" y="223" class="sans" font-size="12.6" fill="#BDD1EB">elevating every team deployment.</text>
+
+          <text x="828" y="245" class="mono" font-size="9.8" font-weight="900" letter-spacing="1.2" fill="#F2AE52">★ ★ ★ ★ ★  MAX AFFINITY</text>
+        </g>
+  </g>
+  <rect x="3" y="3" width="1191" height="275" fill="none" stroke="#E6EEF8" stroke-width="3"/>
+</svg>
