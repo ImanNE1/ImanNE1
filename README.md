@@ -128,17 +128,10 @@
 
   <br/><br/>
 
-  <!-- COHESIVE P3 LIVE TELEMETRY & REAL LANGUAGE RATIO (Auto-Updated via GitHub Actions) -->
+  <!-- COHESIVE SELF-HOSTED P3 LIVE TELEMETRY, STREAKS & LANGUAGES (Auto-Updated via GitHub Actions) -->
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/p3/telemetry-dark.svg"/>
-    <img src="./assets/p3/telemetry-light.svg" width="100%" alt="Live Persona 3 GitHub Telemetry & Top Languages"/>
-  </picture>
-
-  <br/><br/>
-
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=ImanNE1&disable_animations=true&hide_border=false&border=E6EEF8&background=11264C&stroke=2D5BA0&ring=4C9BE0&fire=C81F2F&currStreakLabel=E6EEF8&sideLabels=BDD1EB&currStreakNum=FFFFFF&sideNums=74B8E8&dates=7F9EC4&border_radius=0"/>
-    <img src="https://streak-stats.demolab.com/?user=ImanNE1&disable_animations=true&hide_border=false&border=0B2459&background=FFFFFF&stroke=9BB6D9&ring=2578C2&fire=C41E2D&currStreakLabel=0B2459&sideLabels=294674&currStreakNum=0A1730&sideNums=1B55B0&dates=5C78A3&border_radius=0" width="58%" alt="GitHub Contribution Streak"/>
+    <img src="./assets/p3/telemetry-light.svg" width="100%" alt="Live Persona 3 GitHub Telemetry, Streaks & Top Languages"/>
   </picture>
 
 </div>
@@ -167,12 +160,7 @@
     <img src="./assets/p3/sec-07-light.svg" width="100%" alt="07 Comms — Terminal Uplink"/>
   </picture>
 
-  <a href="https://www.portofolio-immanuelkp.space/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/p3/btn-portfolio-dark.svg"/>
-      <img src="./assets/p3/btn-portfolio-light.svg" width="100%" alt="Primary Portfolio Website — portofolio-immanuelkp.space"/>
-    </picture>
-  </a>
+  <a href="https://www.portofolio-immanuelkp.space/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/p3/btn-portfolio-dark.svg"/><img src="./assets/p3/btn-portfolio-light.svg" width="49.5%" alt="Primary Portfolio Website — portofolio-immanuelkp.space"/></picture></a><a href="mailto:immanuelkristiandika@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/p3/btn-email-dark.svg"/><img src="./assets/p3/btn-email-light.svg" width="49.5%" alt="Direct Email — immanuelkristiandika@gmail.com"/></picture></a>
 
   <br/><br/>
 

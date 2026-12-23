@@ -6,6 +6,10 @@ on:
     # Berjalan setiap 12 jam (00:00 & 12:00 UTC -> 07:00 & 19:00 WIB)
     - cron: "0 */12 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/update_p3_profile.py"
+      - ".github/workflows/snake.yml"
 
 jobs:
   generate:

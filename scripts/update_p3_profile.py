@@ -11,6 +11,7 @@ import datetime
 import json
 import math
 import os
+import re
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -159,15 +160,71 @@ def gh_api_json(url: str):
         return json.loads(resp.read().decode("utf-8"))
 
 
+def fetch_contributions_calendar() -> dict:
+    """Fetches real 365-day contribution totals and streaks directly from GitHub."""
+    fallback = {
+        "contributions_1y": 403,
+        "active_days": 78,
+        "longest_streak": 10,
+        "current_streak": 1,
+    }
+    try:
+        req = urllib.request.Request(
+            f"https://github.com/users/{GITHUB_USER}/contributions",
+            headers={"User-Agent": "ImanNE1-P3-Profile-Updater"},
+        )
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+
+        m = re.search(r"([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year", html, re.S)
+        total_1y = int(m.group(1).replace(",", "")) if m else fallback["contributions_1y"]
+
+        pairs = re.findall(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"', html)
+        if not pairs:
+            return {**fallback, "contributions_1y": total_1y}
+
+        pairs.sort()
+        active_days, run, max_s = 0, 0, 0
+        for _, lv in pairs:
+            if int(lv) > 0:
+                active_days += 1
+                run += 1
+                if run > max_s:
+                    max_s = run
+            else:
+                run = 0
+
+        cur_s = 0
+        for idx, (dt, lv) in enumerate(reversed(pairs)):
+            if int(lv) > 0:
+                cur_s += 1
+            elif cur_s == 0 and idx == 0:
+                continue
+            else:
+                break
+
+        return {
+            "contributions_1y": total_1y,
+            "active_days": active_days,
+            "longest_streak": max_s,
+            "current_streak": cur_s,
+        }
+    except Exception as e:
+        print(f"Contributions fetch unavailable ({e}); using fallback.")
+        return fallback
+
+
 def fetch_github_telemetry() -> dict:
+    contrib = fetch_contributions_calendar()
     fallback = {
         "public_repos": 11,
-        "total_stars": 4,
+        "total_stars": 6,
         "followers": 7,
         "following": 6,
         "since_year": "2023",
         "company": "Brawijaya University",
         "portfolio": "portofolio-immanuelkp.space",
+        "email": "immanuelkristiandika@gmail.com",
         "last_repo": "cmlabs-hris-team5",
         "last_push": "2026-02",
         "repo_stars": {
@@ -177,12 +234,13 @@ def fetch_github_telemetry() -> dict:
             "product-management": 0,
         },
         "top_langs": [
-            ("TypeScript", 42.0),
-            ("Blade", 24.0),
-            ("PHP", 15.0),
-            ("JavaScript", 11.0),
-            ("Other", 8.0),
+            ("TypeScript", 56.3),
+            ("Blade", 21.7),
+            ("PHP", 17.6),
+            ("Lua", 1.9),
+            ("Other", 2.5),
         ],
+        **contrib,
     }
     try:
         user = gh_api_json(f"https://api.github.com/users/{GITHUB_USER}")
@@ -227,10 +285,12 @@ def fetch_github_telemetry() -> dict:
             "since_year": (user.get("created_at") or "2023")[:4],
             "company": (user.get("company") or fallback["company"]).lstrip("@"),
             "portfolio": fallback["portfolio"],
+            "email": fallback["email"],
             "last_repo": last_repo,
             "last_push": last_push,
             "repo_stars": repo_stars,
             "top_langs": top_langs,
+            **contrib,
         }
     except Exception as e:
         print(f"GitHub API unavailable ({e}); using fallback telemetry.")
@@ -735,11 +795,11 @@ def build_velvet_card(theme_name: str, fool_uri: str) -> str:
 
     <!-- Bottom Authentic Arcana Caption -->
     <text x="150" y="336" text-anchor="middle" class="serif" font-size="16.5" font-weight="700" letter-spacing="2.4" fill="#FFFFFF">0 · THE FOOL</text>
-    <text x="150" y="354" text-anchor="middle" class="mono" font-size="9" font-weight="800" letter-spacing="1.4" fill="{gold}">ARCANA · WILD CARD · VELVET ROOM</text>
+    <text x="150" y="354" text-anchor="middle" class="mono" font-size="9" font-weight="800" letter-spacing="1.4" fill="{gold}">WILD CARD · INFINITE POTENTIAL</text>
 
     <g transform="translate(36, 366)">
       <path d="{slant(0, 0, 228, 24, 6)}" fill="#163573" stroke="{gold}" stroke-width="1"/>
-      <text x="114" y="15.8" text-anchor="middle" class="mono" font-size="9.2" font-weight="900" letter-spacing="1" fill="#F0F4F9">BRAWIJAYA UNIVERSITY · VOKASI</text>
+      <text x="114" y="15.8" text-anchor="middle" class="serif" font-size="10.2" font-style="italic" font-weight="700" letter-spacing="0.8" fill="#F0F4F9">"Between dream &amp; reality."</text>
     </g>
   </g>
   <rect x="3" y="3" width="{w-6}" height="{h-6}" fill="none" stroke="{t['border_bold']}" stroke-width="3.2"/>
@@ -837,79 +897,58 @@ def build_dossier(theme_name: str, gh: dict) -> str:
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# 7. SECTION 02: PERSONA TAROT CARDS (1200 x 284) & SOCIAL STATS (585 x 310)
+# 7. SECTION 02: PERSONA CARDS W/ OFFICIAL P3 TAROT ARTWORK (1200 x 296)
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-def tarot_glyph(cx: float, cy: float, kind: str, fg: str, accent: str) -> str:
-    if kind == "orpheus":
-        return f'''
-        <g transform="translate({cx},{cy})">
-          <circle r="24" fill="none" stroke="{accent}" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <path d="M -9,-12 C -15,6 -8,14 0,14 C 8,14 15,6 9,-12" stroke="{fg}" stroke-width="2.4" fill="none"/>
-          <line x1="-11" y1="-10" x2="11" y2="-10" stroke="{accent}" stroke-width="2"/>
-          <line x1="-4" y1="-10" x2="-4" y2="12" stroke="{fg}" stroke-width="1.2"/>
-          <line x1="0" y1="-10" x2="0" y2="13" stroke="{fg}" stroke-width="1.2"/>
-          <line x1="4" y1="-10" x2="4" y2="12" stroke="{fg}" stroke-width="1.2"/>
-        </g>'''
-    elif kind == "thanatos":
-        return f'''
-        <g transform="translate({cx},{cy})">
-          <circle r="24" fill="none" stroke="{accent}" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <polygon points="0,-15 11,-4 7,14 -7,14 -11,-4" fill="none" stroke="{fg}" stroke-width="2"/>
-          <line x1="0" y1="-15" x2="0" y2="14" stroke="{accent}" stroke-width="2.4"/>
-          <line x1="-9" y1="-4" x2="9" y2="-4" stroke="{accent}" stroke-width="2"/>
-        </g>'''
-    else:
-        return f'''
-        <g transform="translate({cx},{cy})">
-          <circle r="24" fill="none" stroke="{accent}" stroke-width="2"/>
-          <polygon points="0,-16 4,-4 16,0 4,4 0,16 -4,4 -16,0 -4,-4" fill="{fg}"/>
-          <circle r="4" fill="{accent}"/>
-        </g>'''
-
-
-def build_skills(theme_name: str) -> str:
+def build_skills(theme_name: str, tarot_uris: dict) -> str:
     t = THEMES[theme_name]
-    w, h = 1200, 284
+    w, h = 1200, 296
     defs = f'''
       {bg_dot_pattern("skDots", t["dot_main"], step=16, r=2.0, op=0.18 if theme_name=="dark" else 0.12)}
       <clipPath id="skClip"><rect x="3" y="3" width="{w-9}" height="{h-9}"/></clipPath>
     '''
     personas = [
         ("0", "THE FOOL", "ORPHEUS", "オルフェウス", "Frontend & Mobile", "React · Next.js · Vue · Angular · Flutter",
-         "Composes clean, responsive, friction-free", "interfaces across web & mobile platforms.", "orpheus", t["cerulean"], "SP 12"),
+         "Composes clean, responsive,", "friction-free web & mobile UI.", "fool", t["cerulean"], "SP 12"),
         ("XIII", "DEATH", "THANATOS", "タナトス", "Backend & Automation", "Node.js · Go · Python · FastAPI · Laravel",
-         "Cuts down manual toil with resilient APIs,", "clean services, and smart automation.", "thanatos", t["crimson"], "SP 24"),
+         "Cuts down manual toil with", "resilient APIs & automation.", "death", t["crimson"], "SP 24"),
         ("XX", "JUDGEMENT", "MESSIAH", "メサイア", "Cloud & Architecture", "AWS · GCP · Docker · PostgreSQL · Linux",
-         "Anchors scale, reliability, and uptime —", "elevating every team deployment.", "messiah", t["amber"], "THEURGY"),
+         "Anchors scale, reliability,", "and calm cloud architecture.", "judgement", t["amber"], "THEURGY"),
     ]
     cards = []
-    for i, (roman, arc, name, jp, role, stack, d1, d2, gk, acc, cost) in enumerate(personas):
-        cx, cy, cw, ch = 22 + i * 392, 20, 368, 240
+    for i, (roman, arc, name, jp, role, stack, d1, d2, tk, acc, cost) in enumerate(personas):
+        cx, cy, cw, ch = 22 + i * 392, 20, 368, 252
         card_bg = t["paper"] if theme_name == "light" else t["panel"]
         aff_col = t["crimson_txt"] if acc == t["crimson"] else (t["sky"] if theme_name == "dark" and acc == t["cerulean"] else (t["amber_txt"] if acc == t["amber"] else acc))
+        tx, ty, tw, th = cx + 18, cy + 48, 82, 116
         cards.append(f'''
         <g>
           {rect_shadow(cx, cy, cw, ch, 6, 6, t['ink'], '0.55')}
           <rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" fill="{card_bg}" stroke="{t['border_bold']}" stroke-width="2.4"/>
-          <rect x="{cx+6}" y="{cy+6}" width="{cw-12}" height="{ch-12}" fill="none" stroke="{acc}" stroke-width="1.2" opacity="0.7"/>
+          <rect x="{cx+6}" y="{cy+6}" width="{cw-12}" height="{ch-12}" fill="none" stroke="{acc}" stroke-width="1.1" opacity="0.65"/>
           <rect x="{cx}" y="{cy}" width="{cw}" height="34" fill="{acc}"/>
           <text x="{cx+16}" y="{cy+22}" class="serif" font-size="14" font-weight="700" letter-spacing="1.8" fill="#FFFFFF">{esc(roman)} · {esc(arc)}</text>
           <path d="{slant(cx+cw-86, cy+6, 76, 22, 6)}" fill="{t['ink']}"/>
           <text x="{cx+cw-48}" y="{cy+21}" text-anchor="middle" class="mono" font-size="9.8" font-weight="900" fill="#FFFFFF">{esc(cost)}</text>
 
-          {halftone_fade(cx+cw-118, cy+126, 7, 7, 15, 4.2, acc, direction="diag_br", opacity=0.22)}
-          {tarot_glyph(cx+46, cy+76, gk, t['text'], acc)}
-          <text x="{cx+82}" y="{cy+76}" class="sans" font-size="25" font-weight="900" font-style="italic" fill="{t['text']}">{esc(name)}</text>
-          <text x="{cx+82}" y="{cy+96}" class="sans" font-size="12" font-weight="700" fill="{t['text_muted']}">{esc(jp)} · {esc(role)}</text>
+          {halftone_fade(cx+cw-118, cy+136, 7, 7, 15, 4.2, acc, direction="diag_br", opacity=0.22)}
 
-          <line x1="{cx+20}" y1="{cy+114}" x2="{cx+cw-20}" y2="{cy+114}" stroke="{t['border']}" stroke-width="1.2"/>
-          <path d="{slant(cx+18, cy+126, cw-36, 32, 7)}" fill="{t['panel2']}" stroke="{t['border']}" stroke-width="1"/>
-          <text x="{cx+cw/2}" y="{cy+146}" text-anchor="middle" class="mono" font-size="10.8" font-weight="800" fill="{t['text']}">{esc(stack)}</text>
+          <!-- Authentic Official Persona 3 Tarot Mini-Card -->
+          <rect x="{tx+4}" y="{ty+4}" width="{tw}" height="{th}" fill="{t['ink']}" opacity="0.55"/>
+          <image x="{tx}" y="{ty}" width="{tw}" height="{th}" xlink:href="{tarot_uris[tk]}" preserveAspectRatio="xMidYMid meet"/>
+          <rect x="{tx}" y="{ty}" width="{tw}" height="{th}" fill="none" stroke="{t['border_bold']}" stroke-width="1.3"/>
 
-          <text x="{cx+22}" y="{cy+184}" class="sans" font-size="12.6" fill="{t['text_sub']}">{esc(d1)}</text>
-          <text x="{cx+22}" y="{cy+203}" class="sans" font-size="12.6" fill="{t['text_sub']}">{esc(d2)}</text>
+          <!-- Persona Identity & Description -->
+          <text x="{cx+114}" y="{cy+72}" class="sans" font-size="25" font-weight="900" font-style="italic" fill="{t['text']}">{esc(name)}</text>
+          <text x="{cx+114}" y="{cy+92}" class="sans" font-size="11.5" font-weight="800" fill="{aff_col}">{esc(jp)} · {esc(role)}</text>
+          <line x1="{cx+114}" y1="{cy+103}" x2="{cx+cw-18}" y2="{cy+103}" stroke="{t['border']}" stroke-width="1.1"/>
+          <text x="{cx+114}" y="{cy+124}" class="sans" font-size="12.4" fill="{t['text_sub']}">{esc(d1)}</text>
+          <text x="{cx+114}" y="{cy+142}" class="sans" font-size="12.4" fill="{t['text_sub']}">{esc(d2)}</text>
+          <text x="{cx+114}" y="{cy+161}" class="mono" font-size="9.4" font-weight="900" letter-spacing="1" fill="{aff_col}">★ ★ ★ ★ ★ MAX</text>
 
-          <text x="{cx+22}" y="{cy+225}" class="mono" font-size="9.8" font-weight="900" letter-spacing="1.2" fill="{aff_col}">★ ★ ★ ★ ★  MAX AFFINITY</text>
+          <!-- Full-Width Tech Stack Bar -->
+          <path d="{slant(cx+18, cy+182, cw-36, 32, 7)}" fill="{t['panel2']}" stroke="{t['border']}" stroke-width="1"/>
+          <text x="{cx+cw/2}" y="{cy+202.5}" text-anchor="middle" class="mono" font-size="10.8" font-weight="800" fill="{t['text']}">{esc(stack)}</text>
+          <text x="{cx+cw/2}" y="{cy+234}" text-anchor="middle" class="mono" font-size="9.2" font-weight="800" letter-spacing="1.4" fill="{t['text_muted']}">ARCANA AFFINITY // PERSONA EQUIPPED</text>
         </g>''')
 
     body = f'''
@@ -1189,39 +1228,39 @@ def build_battle_header(theme_name: str, gh: dict) -> str:
 
 
 def build_telemetry(theme_name: str, cal: dict, gh: dict) -> str:
-    """Cohesive 100% Persona 3 Matte Print Live GitHub Stats & Language Bar (zero clashing green!)."""
+    """100% Self-Hosted Persona 3 Matte Print Live GitHub Stats, Streaks & Language Bar."""
     t = THEMES[theme_name]
-    w, h = 1200, 236
+    w, h = 1200, 246
     defs = f'''
       {bg_dot_pattern("tmDots", t["dot_main"], step=16, r=2.0, op=0.18 if theme_name=="dark" else 0.11)}
       <clipPath id="tmClip"><rect x="3" y="3" width="{w-9}" height="{h-9}"/></clipPath>
     '''
+    cur_txt = f"CURRENT: {gh['current_streak']}D" if gh["current_streak"] > 0 else f"SYNC {cal['month_abbr']} {cal['day_num']}"
     kpis = [
-        ("PUBLIC REPOS", str(gh["public_repos"]), "ACTIVE ARCHIVE", t["cerulean"]),
-        ("STARS EARNED", f"★ {gh['total_stars']}", "COMMUNITY RECOGNITION", t["amber"]),
-        ("FOLLOWERS", str(gh["followers"]), f"FOLLOWING {gh['following']}", t["crimson"]),
-        ("ACTIVE SINCE", gh["since_year"], f"UTC+7 · SYNC {cal['month_abbr']} {cal['day_num']}", t["slate_green"]),
+        ("CONTRIBUTIONS (1Y)", str(gh["contributions_1y"]), f"{gh['active_days']} ACTIVE DAYS", t["cerulean"]),
+        ("LONGEST STREAK", f"{gh['longest_streak']}D", cur_txt, t["crimson"]),
+        ("PUBLIC REPOS", str(gh["public_repos"]), f"SINCE {gh['since_year']}", t["canvas3"] if theme_name=="light" else t["sky"]),
+        ("STARS EARNED", f"★ {gh['total_stars']}", "RECOGNITION", t["amber"]),
+        ("FOLLOWERS", str(gh["followers"]), f"FOLLOWING {gh['following']}", t["slate_green"]),
     ]
     kpi_svg = []
     for i, (lbl, val, sub, acc) in enumerate(kpis):
-        kx = 24 + i * 290
+        kx = 24 + i * 232
+        sub_c = t["crimson_txt"] if acc == t["crimson"] else (t["sky"] if theme_name == "dark" and acc == t["cerulean"] else (t["amber_txt"] if acc == t["amber"] else acc))
         kpi_svg.append(f'''
         <g transform="translate({kx}, 22)">
-          {rect_shadow(0, 0, 272, 92, 4, 4, t['ink'], '0.45')}
-          <rect x="0" y="0" width="272" height="92" fill="{t['paper'] if theme_name=='light' else t['panel']}" stroke="{t['border_bold']}" stroke-width="2"/>
-          <rect x="0" y="0" width="8" height="92" fill="{acc}"/>
-          <text x="22" y="23" class="mono" font-size="9.8" font-weight="900" letter-spacing="1.4" fill="{t['text_muted']}">{esc(lbl)}</text>
-          <text x="22" y="61" class="sans" font-size="34" font-weight="900" font-style="italic" fill="{t['text']}">{esc(val)}</text>
-          <text x="22" y="81" class="mono" font-size="9.2" font-weight="800" letter-spacing="0.8" fill="{t['crimson_txt'] if acc==t['crimson'] else (t['sky'] if theme_name=='dark' and acc==t['cerulean'] else (t['amber_txt'] if acc==t['amber'] else acc))}">{esc(sub)}</text>
+          {rect_shadow(0, 0, 218, 96, 4, 4, t['ink'], '0.45')}
+          <rect x="0" y="0" width="218" height="96" fill="{t['paper'] if theme_name=='light' else t['panel']}" stroke="{t['border_bold']}" stroke-width="2"/>
+          <rect x="0" y="0" width="7" height="96" fill="{acc}"/>
+          <text x="18" y="23" class="mono" font-size="9.2" font-weight="900" letter-spacing="1.1" fill="{t['text_muted']}">{esc(lbl)}</text>
+          <text x="18" y="62" class="sans" font-size="33" font-weight="900" font-style="italic" fill="{t['text']}">{esc(val)}</text>
+          <text x="18" y="83" class="mono" font-size="9" font-weight="800" letter-spacing="0.8" fill="{sub_c}">{esc(sub)}</text>
         </g>''')
 
-    # Language stacked bar in authentic P3 matte palette (Cobalt, Cerulean, Crimson, Amber, Slate)
     p3_lang_colors = ["#1B55B0", "#2E84C9", "#C81F2F", "#D98A30", "#3E9B8F"]
-    bar_x, bar_y, bar_w, bar_h = 24, 152, 1146, 22
-    segs = []
-    legends = []
-    cur_x = bar_x
-    leg_x = 24
+    bar_x, bar_y, bar_w, bar_h = 24, 158, 1146, 22
+    segs, legends = [], []
+    cur_x, leg_x = bar_x, 24
     for idx, (lname, pct) in enumerate(gh["top_langs"]):
         col = p3_lang_colors[idx % len(p3_lang_colors)]
         sw = max(8.0, bar_w * pct / 100.0)
@@ -1230,7 +1269,7 @@ def build_telemetry(theme_name: str, cal: dict, gh: dict) -> str:
         segs.append(f'<rect x="{cur_x:.1f}" y="{bar_y}" width="{sw:.1f}" height="{bar_h}" fill="{col}"/>')
         cur_x += sw
         legends.append(f'''
-        <g transform="translate({leg_x}, 192)">
+        <g transform="translate({leg_x}, 198)">
           <rect x="0" y="0" width="12" height="12" fill="{col}" stroke="{t['border_bold']}" stroke-width="1"/>
           <text x="19" y="10.5" class="mono" font-size="11.2" font-weight="900" fill="{t['text']}">{esc(lname)} <tspan fill="{t['text_muted']}" font-weight="700">{pct:.1f}%</tspan></text>
         </g>''')
@@ -1240,12 +1279,12 @@ def build_telemetry(theme_name: str, cal: dict, gh: dict) -> str:
   <g clip-path="url(#tmClip)">
     <rect x="3" y="3" width="{w-9}" height="{h-9}" fill="{t['canvas2']}"/>
     <rect x="3" y="3" width="{w-9}" height="{h-9}" fill="url(#tmDots)"/>
-    {halftone_fade(910, 120, 18, 7, 16, 4.4, t['dot_main'], direction="diag_br", opacity=0.26)}
+    {halftone_fade(910, 124, 18, 7, 16, 4.4, t['dot_main'], direction="diag_br", opacity=0.26)}
 
     {"".join(kpi_svg)}
 
-    <text x="24" y="140" class="mono" font-size="10.2" font-weight="900" letter-spacing="1.6" fill="{t['text']}">MOST USED LANGUAGES // <tspan fill="{t['sky'] if theme_name=='dark' else t['cerulean']}">REAL REPO TELEMETRY (AUTO-SYNCED)</tspan></text>
-    <text x="{w-30}" y="140" text-anchor="end" class="mono" font-size="9.5" font-weight="800" fill="{t['text_muted']}">LAST PUSH: {esc(gh['last_push'])} · {esc(gh['last_repo'])}</text>
+    <text x="24" y="146" class="mono" font-size="10.2" font-weight="900" letter-spacing="1.6" fill="{t['text']}">MOST USED LANGUAGES // <tspan fill="{t['sky'] if theme_name=='dark' else t['cerulean']}">SELF-HOSTED LIVE TELEMETRY (ZERO DOWNTIME)</tspan></text>
+    <text x="{w-30}" y="146" text-anchor="end" class="mono" font-size="9.5" font-weight="800" fill="{t['text_muted']}">LAST PUSH: {esc(gh['last_push'])} · {esc(gh['last_repo'])}</text>
 
     <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="{t['ink']}" opacity="0.35"/>
     {"".join(segs)}
@@ -1348,21 +1387,33 @@ def build_slink_card(theme_name: str) -> str:
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# 12. SECTION 07: FEATURED PORTFOLIO BANNER (1200 x 72) & SOCIAL BUTTONS (276 x 66)
+# 12. SECTION 07: PRIMARY UPLINKS (PORTFOLIO + DIRECT EMAIL, 594 x 72 each) & SOCIAL BUTTONS
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-def build_portfolio_btn(theme_name: str, gh: dict) -> str:
+def build_primary_uplink(
+    theme_name: str,
+    tab: str,
+    sub: str,
+    main_text: str,
+    cta: str,
+    tab_acc_key: str,
+    pad_side: str = "right",
+) -> str:
     t = THEMES[theme_name]
-    w, h = 1200, 72
+    acc = t[tab_acc_key]
+    w, h = 594, 72
+    px = 0 if pad_side == "right" else 10
+    cw = w - 16
+    fs = "15.5" if len(main_text) > 26 else "17.5"
     body = f'''
-  {slant_shadow(6, 4, w-16, h-12, 14, 5, 5, t['ink'], '0.55')}
-  <path d="{slant(6, 4, w-16, h-12, 14)}" fill="{t['canvas3'] if theme_name=='light' else t['panel']}" stroke="{t['border_bold']}" stroke-width="2.4"/>
-  <path d="{slant(6, 4, 210, h-12, 14)}" fill="{t['crimson']}"/>
-  {halftone_fade(720, 12, 16, 4, 15, 3.8, t['dot_main'], direction="right", opacity=0.35)}
-  <text x="111" y="39" text-anchor="middle" class="mono" font-size="12" font-weight="900" letter-spacing="1.6" fill="#FFFFFF">PRIMARY PORTFOLIO</text>
-  <text x="238" y="30" class="mono" font-size="10" font-weight="800" letter-spacing="1.6" fill="#9BCBF2">CH-00 // PERSONAL WEBSITE · LIVE SHOWCASE</text>
-  <text x="238" y="52" class="sans" font-size="21" font-weight="900" font-style="italic" fill="#FFFFFF">https://www.{esc(gh['portfolio'])}/</text>
-  <path d="{slant(w-214, 15, 180, 38, 9)}" fill="{t['paper']}"/>
-  <text x="{w-124}" y="39" text-anchor="middle" class="mono" font-size="12" font-weight="900" letter-spacing="1.2" fill="#0A1730">VISIT SITE ↗</text>
+  {slant_shadow(px+4, 4, cw, h-12, 12, 5, 5, t['ink'], '0.55')}
+  <path d="{slant(px+4, 4, cw, h-12, 12)}" fill="{t['canvas3'] if theme_name=='light' else t['panel']}" stroke="{t['border_bold']}" stroke-width="2.2"/>
+  <path d="{slant(px+4, 4, 134, h-12, 12)}" fill="{acc}"/>
+  {halftone_fade(px+360, 12, 8, 4, 14, 3.2, t['dot_main'], direction="right", opacity=0.30)}
+  <text x="{px+71}" y="38.5" text-anchor="middle" class="mono" font-size="11" font-weight="900" letter-spacing="1.2" fill="#FFFFFF">{esc(tab)}</text>
+  <text x="{px+150}" y="27" class="mono" font-size="9.2" font-weight="800" letter-spacing="1.3" fill="#9BCBF2">{esc(sub)}</text>
+  <text x="{px+150}" y="49" class="sans" font-size="{fs}" font-weight="900" font-style="italic" fill="#FFFFFF">{esc(main_text)}</text>
+  <path d="{slant(px+cw-114, 16, 100, 34, 8)}" fill="{t['paper']}"/>
+  <text x="{px+cw-64}" y="37.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="900" letter-spacing="1" fill="#0A1730">{esc(cta)}</text>
 </svg>'''
     return svg_open(w, h) + body
 
@@ -1442,6 +1493,11 @@ def main():
     uri_makoto = load_b64_img(SRC_DIR / "makoto.jpg")
     uri_poles = load_b64_img(SRC_DIR / "poles.jpg")
     uri_fool = load_b64_img(SRC_DIR / "fool_tarot.png")
+    tarot_uris = {
+        "fool": uri_fool,
+        "death": load_b64_img(SRC_DIR / "death_tarot.png"),
+        "judgement": load_b64_img(SRC_DIR / "judgement_tarot.png"),
+    }
 
     navs = [
         ("nav-01", "01", "STATUS", False),
@@ -1478,10 +1534,10 @@ def main():
          ["TypeScript", "Laravel", "REST"], "FULL-STACK", "slate_green", "left"),
     ]
     btns = [
-        ("btn-x", "CH-01", "X / TWITTER", "@Neiko68438496", "cerulean"),
-        ("btn-linkedin", "CH-02", "LINKEDIN", "Immanuel KP", "amber_txt"),
-        ("btn-instagram", "CH-03", "INSTAGRAM", "@immanuelkristiandika", "crimson_txt"),
-        ("btn-stackoverflow", "CH-04", "STACK OVERFLOW", "Immanuel K. Putra", "slate_green"),
+        ("btn-x", "CH-02", "X / TWITTER", "@Neiko68438496", "cerulean"),
+        ("btn-linkedin", "CH-03", "LINKEDIN", "Immanuel KP", "amber_txt"),
+        ("btn-instagram", "CH-04", "INSTAGRAM", "@immanuelkristiandika", "crimson_txt"),
+        ("btn-stackoverflow", "CH-05", "STACK OVERFLOW", "Immanuel K. Putra", "slate_green"),
     ]
 
     for theme in ("dark", "light"):
@@ -1490,13 +1546,18 @@ def main():
             f"title-rail-{theme}.svg": build_title_rail(theme, cal, gh),
             f"velvet-card-{theme}.svg": build_velvet_card(theme, uri_fool),
             f"dossier-{theme}.svg": build_dossier(theme, gh),
-            f"skills-{theme}.svg": build_skills(theme),
+            f"skills-{theme}.svg": build_skills(theme, tarot_uris),
             f"parameters-{theme}.svg": build_parameters(theme),
             f"arsenal-{theme}.svg": build_arsenal(theme),
             f"battle-header-{theme}.svg": build_battle_header(theme, gh),
             f"telemetry-{theme}.svg": build_telemetry(theme, cal, gh),
             f"slink-card-{theme}.svg": build_slink_card(theme),
-            f"btn-portfolio-{theme}.svg": build_portfolio_btn(theme, gh),
+            f"btn-portfolio-{theme}.svg": build_primary_uplink(
+                theme, "PORTFOLIO", "CH-00 // PERSONAL WEBSITE", gh["portfolio"], "VISIT ↗", "crimson", "right"
+            ),
+            f"btn-email-{theme}.svg": build_primary_uplink(
+                theme, "DIRECT MAIL", "CH-01 // OPEN TO COLLAB", gh["email"], "EMAIL ↗", "cerulean", "left"
+            ),
             f"footer-{theme}.svg": build_footer(theme, uri_poles, cal),
         }
         for n_id, num, lbl, feat in navs:

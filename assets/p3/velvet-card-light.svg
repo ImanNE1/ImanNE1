@@ -90,11 +90,11 @@
 
     <!-- Bottom Authentic Arcana Caption -->
     <text x="150" y="336" text-anchor="middle" class="serif" font-size="16.5" font-weight="700" letter-spacing="2.4" fill="#FFFFFF">0 · THE FOOL</text>
-    <text x="150" y="354" text-anchor="middle" class="mono" font-size="9" font-weight="800" letter-spacing="1.4" fill="#E6BC63">ARCANA · WILD CARD · VELVET ROOM</text>
+    <text x="150" y="354" text-anchor="middle" class="mono" font-size="9" font-weight="800" letter-spacing="1.4" fill="#E6BC63">WILD CARD · INFINITE POTENTIAL</text>
 
     <g transform="translate(36, 366)">
       <path d="M 6,0 H 228 L 222,24 H 0 Z" fill="#163573" stroke="#E6BC63" stroke-width="1"/>
-      <text x="114" y="15.8" text-anchor="middle" class="mono" font-size="9.2" font-weight="900" letter-spacing="1" fill="#F0F4F9">BRAWIJAYA UNIVERSITY · VOKASI</text>
+      <text x="114" y="15.8" text-anchor="middle" class="serif" font-size="10.2" font-style="italic" font-weight="700" letter-spacing="0.8" fill="#F0F4F9">"Between dream &amp; reality."</text>
     </g>
   </g>
   <rect x="3" y="3" width="294" height="414" fill="none" stroke="#0B2459" stroke-width="3.2"/>
