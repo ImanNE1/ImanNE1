@@ -250,8 +250,9 @@ def esc(s: str) -> str:
     )
 
 
-def load_b64_jpg(path: Path) -> str:
-    return "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+def load_b64_img(path: Path) -> str:
+    mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
 
 def slant(x: float, y: float, w: float, h: float, sk: float = 10) -> str:
@@ -437,9 +438,9 @@ def svg_open(w: int, h: int, defs: str = "", css: str = "") -> str:
     82% {{ opacity: 0.22; }}
     100% {{ transform: translateX(1260px); opacity: 0; }}
   }}
-  @keyframes butterflyFloat {{
-    0%, 100% {{ transform: translate(0px, 0px) rotate(-3deg); }}
-    50% {{ transform: translate(4px, -9px) rotate(4deg); }}
+  @keyframes cardFloat {{
+    0%, 100% {{ transform: translateY(0px); }}
+    50% {{ transform: translateY(-6px); }}
   }}
   .drift {{ animation: dotDrift 9s ease-in-out infinite; }}
   .drift2 {{ animation: dotDrift 12s ease-in-out infinite reverse; }}
@@ -691,10 +692,9 @@ def build_section_bar(theme_name: str, num: str, label: str, sub_en: str, jp: st
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# 5. SECTION 01 LEFT: ANIMATED VELVET ROOM / ARCANA 0 TAROT CARD (300 x 420)
-#    Replaces the redundant falling-Makoto GIF — ZERO repetition, <8 KB!
+# 5. SECTION 01 LEFT: OFFICIAL PERSONA 3 "0 · THE FOOL" TAROT CARD (300 x 420)
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-def build_velvet_card(theme_name: str) -> str:
+def build_velvet_card(theme_name: str, fool_uri: str) -> str:
     t = THEMES[theme_name]
     w, h = 300, 420
     gold = t["velvet_gold"]
@@ -703,55 +703,44 @@ def build_velvet_card(theme_name: str) -> str:
       {bg_dot_pattern("vrDots", "#4C9BE0", step=14, r=1.8, op=0.22)}
       <clipPath id="vrClip"><rect x="3" y="3" width="{w-6}" height="{h-6}"/></clipPath>
     '''
+    card_w, card_h = 192, 272
+    cx = (w - card_w) / 2
+    cy = 34
     body = f'''
   <g clip-path="url(#vrClip)">
     <rect x="3" y="3" width="{w-6}" height="{h-6}" fill="{bg}"/>
     <rect x="3" y="3" width="{w-6}" height="{h-6}" fill="url(#vrDots)"/>
-    {halftone_fade(12, 240, 18, 12, 16, 4.6, "#2E84C9", direction="bottom", opacity=0.35, anim_class="drift")}
-    {halftone_fade(12, 14, 18, 8, 16, 4.2, gold, direction="diag_tl", opacity=0.16, anim_class="dpulse")}
+    {halftone_fade(12, 235, 18, 12, 16, 4.6, "#2E84C9", direction="bottom", opacity=0.35, anim_class="drift")}
+    {halftone_fade(12, 14, 18, 8, 16, 4.2, gold, direction="diag_tl", opacity=0.18, anim_class="dpulse")}
 
-    <!-- Classic Persona 3 Gold-Trimmed Tarot Border -->
-    <rect x="14" y="14" width="{w-28}" height="{h-28}" fill="none" stroke="{gold}" stroke-width="2"/>
-    <rect x="20" y="20" width="{w-40}" height="{h-40}" fill="none" stroke="{gold}" stroke-width="0.9" stroke-dasharray="5 3" opacity="0.8"/>
-
-    <!-- Top Roman Numeral Header -->
-    <rect x="76" y="26" width="148" height="28" fill="{bg}" stroke="{gold}" stroke-width="1.4"/>
-    <text x="150" y="45" text-anchor="middle" class="serif" font-size="14" font-weight="700" letter-spacing="2.8" fill="{gold}">0 · THE FOOL</text>
-
-    <!-- Rotating Velvet Room Celestial Compass -->
-    <g transform="translate(150, 186)">
-      <g style="animation: spinSlow 46s linear infinite;">
-        <circle r="86" fill="none" stroke="{gold}" stroke-width="1.6" stroke-dasharray="14 6 3 6" opacity="0.85"/>
-        <polygon points="0,-78 68,39 -68,39" fill="none" stroke="#74B8E8" stroke-width="1.2" opacity="0.55"/>
-        <polygon points="0,78 68,-39 -68,-39" fill="none" stroke="#74B8E8" stroke-width="1.2" opacity="0.55"/>
+    <!-- Subtle Rotating Velvet Room Ring Behind the Official Tarot Card -->
+    <g transform="translate(150, 170)" opacity="0.45">
+      <g style="animation: spinSlow 52s linear infinite;">
+        <circle r="128" fill="none" stroke="{gold}" stroke-width="1.3" stroke-dasharray="18 8 4 8"/>
       </g>
-      <g style="animation: spinRev 34s linear infinite;">
-        <circle r="60" fill="none" stroke="#F0F4F9" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.7"/>
-        <circle r="44" fill="#0B2252" stroke="{gold}" stroke-width="1.5"/>
-      </g>
-      <!-- Animated Blue Velvet Room Butterfly -->
-      <g style="animation: butterflyFloat 4.2s ease-in-out infinite;">
-        <path d="M 0,-3 C -12,-28 -42,-26 -38,-4 C -36,10 -14,12 -2,3 Z" fill="#4CA8ED" stroke="#F0F4F9" stroke-width="1.4"/>
-        <path d="M 0,-3 C 12,-28 42,-26 38,-4 C 36,10 14,12 2,3 Z" fill="#4CA8ED" stroke="#F0F4F9" stroke-width="1.4"/>
-        <path d="M -2,4 C -18,10 -32,26 -20,32 C -10,36 -3,20 -1,7 Z" fill="#2578C2" stroke="#F0F4F9" stroke-width="1.3"/>
-        <path d="M 2,4 C 18,10 32,26 20,32 C 10,36 3,20 1,7 Z" fill="#2578C2" stroke="#F0F4F9" stroke-width="1.3"/>
-        <circle cx="-18" cy="-8" r="3.5" fill="#F0F4F9" opacity="0.85"/>
-        <circle cx="18" cy="-8" r="3.5" fill="#F0F4F9" opacity="0.85"/>
-        <ellipse cx="0" cy="4" rx="2.8" ry="15" fill="#F0F4F9"/>
+      <g style="animation: spinRev 38s linear infinite;">
+        <circle r="112" fill="none" stroke="#74B8E8" stroke-width="1" stroke-dasharray="8 6"/>
       </g>
     </g>
 
-    <!-- Velvet Room Caption & University / Status Tags -->
-    <text x="150" y="302" text-anchor="middle" class="serif" font-size="16" font-weight="700" letter-spacing="2.2" fill="#FFFFFF">VELVET ROOM</text>
-    <text x="150" y="322" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" letter-spacing="1.4" fill="{gold}">WILD CARD · INFINITE POTENTIAL</text>
+    <!-- Thin Inner Velvet Room Gold Rule -->
+    <rect x="13" y="13" width="{w-26}" height="{h-26}" fill="none" stroke="{gold}" stroke-width="1.4" opacity="0.75"/>
 
-    <line x1="42" y1="336" x2="258" y2="336" stroke="{gold}" stroke-width="1" opacity="0.55"/>
+    <!-- Official Persona 3 Fool-0 Tarot Card with Soft Floating Motion -->
+    <g style="animation: cardFloat 5.2s ease-in-out infinite;">
+      <rect x="{cx+7:.1f}" y="{cy+7:.1f}" width="{card_w}" height="{card_h}" fill="#040B1A" opacity="0.65"/>
+      <image x="{cx:.1f}" y="{cy:.1f}" width="{card_w}" height="{card_h}" xlink:href="{fool_uri}" preserveAspectRatio="xMidYMid meet"/>
+      <rect x="{cx:.1f}" y="{cy:.1f}" width="{card_w}" height="{card_h}" fill="none" stroke="#F0F4F9" stroke-width="1.6"/>
+    </g>
 
-    <g transform="translate(36, 348)">
+    <!-- Bottom Authentic Arcana Caption -->
+    <text x="150" y="336" text-anchor="middle" class="serif" font-size="16.5" font-weight="700" letter-spacing="2.4" fill="#FFFFFF">0 · THE FOOL</text>
+    <text x="150" y="354" text-anchor="middle" class="mono" font-size="9" font-weight="800" letter-spacing="1.4" fill="{gold}">ARCANA · WILD CARD · VELVET ROOM</text>
+
+    <g transform="translate(36, 366)">
       <path d="{slant(0, 0, 228, 24, 6)}" fill="#163573" stroke="{gold}" stroke-width="1"/>
-      <text x="114" y="16" text-anchor="middle" class="mono" font-size="9.4" font-weight="900" letter-spacing="1" fill="#F0F4F9">BRAWIJAYA UNIVERSITY · VOKASI</text>
+      <text x="114" y="15.8" text-anchor="middle" class="mono" font-size="9.2" font-weight="900" letter-spacing="1" fill="#F0F4F9">BRAWIJAYA UNIVERSITY · VOKASI</text>
     </g>
-    <text x="150" y="392" text-anchor="middle" class="serif" font-size="10.5" font-style="italic" fill="#BDD1EB">"Between dream and reality, code &amp; craft."</text>
   </g>
   <rect x="3" y="3" width="{w-6}" height="{h-6}" fill="none" stroke="{t['border_bold']}" stroke-width="3.2"/>
 </svg>'''
@@ -1450,8 +1439,9 @@ def main():
     print(f"WIB Date: {cal['month_abbr']} {cal['day_num']} ({cal['weekday']}) | Moon: {cal['phase_name']} ({cal['illum_pct']}%, Full: {cal['full_countdown']})")
     print(f"GitHub: {gh['public_repos']} repos, {gh['total_stars']} stars, top langs={gh['top_langs']}")
 
-    uri_makoto = load_b64_jpg(SRC_DIR / "makoto.jpg")
-    uri_poles = load_b64_jpg(SRC_DIR / "poles.jpg")
+    uri_makoto = load_b64_img(SRC_DIR / "makoto.jpg")
+    uri_poles = load_b64_img(SRC_DIR / "poles.jpg")
+    uri_fool = load_b64_img(SRC_DIR / "fool_tarot.png")
 
     navs = [
         ("nav-01", "01", "STATUS", False),
@@ -1498,7 +1488,7 @@ def main():
         outputs = {
             f"hero-{theme}.svg": build_hero(theme, uri_makoto, uri_poles, cal),
             f"title-rail-{theme}.svg": build_title_rail(theme, cal, gh),
-            f"velvet-card-{theme}.svg": build_velvet_card(theme),
+            f"velvet-card-{theme}.svg": build_velvet_card(theme, uri_fool),
             f"dossier-{theme}.svg": build_dossier(theme, gh),
             f"skills-{theme}.svg": build_skills(theme),
             f"parameters-{theme}.svg": build_parameters(theme),
