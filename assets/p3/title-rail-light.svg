@@ -75,10 +75,10 @@
     <!-- Live Moon Phase Card -->
     <g transform="translate(22, 62)">
       <rect x="0" y="0" width="157" height="56" fill="#0A1730" stroke="#2578C2" stroke-width="1.3"/>
-      <g><circle cx="23" cy="28" r="13" fill="#0B1B38"/><path d="M 23,15.00 A 13.00,13.00 0 0,0 23,41.00 A 12.30,13.00 0 0,0 23,15.00 Z" fill="#F6D46B"/><circle cx="23" cy="28" r="13" fill="none" stroke="#9BCBF2" stroke-width="1.3"/></g>
-      <text x="44" y="19" class="mono" font-size="7.8" font-weight="900" fill="#9BCBF2">FULL MOON</text>
-      <text x="44" y="35" class="sans" font-size="11.5" font-weight="900" font-style="italic" fill="#FFFFFF">FULL: TONIGHT!</text>
-      <text x="44" y="49" class="mono" font-size="7.8" font-weight="700" fill="#F05865">ILLUM 97% · 00:00</text>
+      <g><circle cx="23" cy="28" r="13" fill="#0B1B38"/><path d="M 23,15.00 A 13.00,13.00 0 0,0 23,41.00 A 11.88,13.00 0 0,0 23,15.00 Z" fill="#FFFFFF"/><circle cx="23" cy="28" r="13" fill="none" stroke="#9BCBF2" stroke-width="1.3"/></g>
+      <text x="44" y="19" class="mono" font-size="7.8" font-weight="900" fill="#9BCBF2">WANING GIBBOUS</text>
+      <text x="44" y="35" class="sans" font-size="11.5" font-weight="900" font-style="italic" fill="#FFFFFF">FULL: 28D</text>
+      <text x="44" y="49" class="mono" font-size="7.8" font-weight="700" fill="#F05865">ILLUM 96% · 00:00</text>
     </g>
 
     
