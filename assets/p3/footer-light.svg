@@ -100,7 +100,7 @@
       <rect x="0" y="5.0" width="16" height="5.0" fill="#FFFFFF"/>
       <rect x="0" y="0" width="16" height="10" fill="none" stroke="#0B2459" stroke-width="0.6"/>
     </g>
-      <text x="408" y="132" class="mono" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="#294674">·  SYNCED DEC 2026</text>
+      <text x="408" y="132" class="mono" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="#294674">·  SYNCED JAN 2027</text>
       <text x="0" y="152" class="serif" font-size="12" font-style="italic" fill="#5C78A3">"Memento Mori — Remember, every commit counts. See you in the next Dark Hour."</text>
     </g>
 
@@ -108,9 +108,9 @@
     <g transform="translate(1062, 54)">
       <rect x="4" y="4" width="106" height="88" fill="#0A1730" opacity="0.45"/>
       <rect x="0" y="0" width="106" height="88" fill="#0A1730" stroke="#0B2459" stroke-width="1.8"/>
-      <g><circle cx="53" cy="34" r="18" fill="#0B1B38"/><path d="M 53,16.00 A 18.00,18.00 0 0,0 53,52.00 A 1.51,18.00 0 0,0 53,16.00 Z" fill="#F2F6FC"/><circle cx="53" cy="34" r="18" fill="none" stroke="#9BCBF2" stroke-width="1.3"/></g>
-      <text x="53" y="68" text-anchor="middle" class="mono" font-size="8.6" font-weight="900" fill="#9BCBF2">DEC 31</text>
-      <text x="53" y="80" text-anchor="middle" class="mono" font-size="8" font-weight="800" fill="#FFFFFF">FULL: 23D</text>
+      <g><circle cx="53" cy="34" r="18" fill="#0B1B38"/><path d="M 53,16.00 A 18.00,18.00 0 0,0 53,52.00 A 0.83,18.00 0 0,1 53,16.00 Z" fill="#F2F6FC"/><circle cx="53" cy="34" r="18" fill="none" stroke="#9BCBF2" stroke-width="1.3"/></g>
+      <text x="53" y="68" text-anchor="middle" class="mono" font-size="8.6" font-weight="900" fill="#9BCBF2">JAN 1</text>
+      <text x="53" y="80" text-anchor="middle" class="mono" font-size="8" font-weight="800" fill="#FFFFFF">FULL: 22D</text>
     </g>
 
     <g style="animation: bubbleFloat 6.2s linear 0.2s infinite;"><circle cx="960" cy="185" r="6" fill="none" stroke="#2578C2" stroke-width="1.6"/><circle cx="958.3" cy="183.3" r="1.3" fill="#2578C2" opacity="0.8"/></g>
